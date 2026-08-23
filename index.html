@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotSales AI - Intelligent Chatbot Solutions</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot brand-icon"></i>
+                <span>Bot<span class="text-gradient">Sales</span> AI</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+                <div class="nav-buttons">
+                    <button class="btn btn-outline-primary btn-nav" onclick="openModal('loginModal')">Login</button>
+                    <button class="btn btn-primary btn-nav btn-glow" onclick="openModal('registerModal')">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-particles" id="particles"></div>
+        <div class="container">
+            <div class="row align-items-center min-vh-100">
+                <div class="col-lg-6 hero-content">
+                    <div class="badge-pill animate-fade-in">
+                        <i class="fas fa-bolt"></i> AI-Powered Sales Revolution
+                    </div>
+                    <h1 class="hero-title animate-slide-up">
+                        Supercharge Your Sales With
+                        <span class="text-gradient">AI Chatbots</span>
+                    </h1>
+                    <p class="hero-subtitle animate-slide-up delay-1">
+                        Transform your customer engagement with intelligent chatbots that sell 24/7. 
+                        Increase conversions by 300% and never miss a lead again.
+                    </p>
+                    <div class="hero-buttons animate-slide-up delay-2">
+                        <button class="btn btn-primary btn-lg btn-glow" onclick="openModal('registerModal')">
+                            Start Free Trial <i class="fas fa-arrow-right ms-2"></i>
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="playDemo()">
+                            <i class="fas fa-play-circle me-2"></i> Watch Demo
+                        </button>
+                    </div>
+                    <div class="hero-stats animate-fade-in delay-3">
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="500">0</h3>
+                            <span>Companies Trust Us</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3 class="counter" data-target="10">0</h3>
+                            <span>Million Conversations</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <h3>99.9<small>%</small></h3>
+                            <span>Uptime Guaranteed</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-visual animate-float">
+                    <div class="hero-image-wrapper">
+                        <div class="chat-widget-demo">
+                            <div class="chat-header-demo">
+                                <div class="chat-avatar">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <div>
+                                    <h6>BotSales Assistant</h6>
+                                    <span class="online-dot"></span> Online
+                                </div>
+                            </div>
+                            <div class="chat-messages-demo">
+                                <div class="message bot-message animate-message delay-1">
+                                    <p>👋 Hi! Welcome to TechCorp! How can I help you today?</p>
+                                </div>
+                                <div class="message user-message animate-message delay-2">
+                                    <p>I'm interested in your enterprise plan</p>
+                                </div>
+                                <div class="message bot-message animate-message delay-3">
+                                    <p>Great choice! Our Enterprise plan includes unlimited users, priority support, and custom integrations. Would you like to schedule a demo? 🚀</p>
+                                </div>
+                                <div class="message bot-message animate-message delay-4">
+                                    <div class="quick-replies">
+                                        <span class="quick-reply">Schedule Demo</span>
+                                        <span class="quick-reply">View Pricing</span>
+                                        <span class="quick-reply">Talk to Human</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-demo">
+                                <input type="text" placeholder="Type your message...">
+                                <button><i class="fas fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                        <div class="floating-card card-1">
+                            <i class="fas fa-chart-line text-success"></i>
+                            <span>Sales +300%</span>
+                        </div>
+                        <div class="floating-card card-2">
+                            <i class="fas fa-users text-primary"></i>
+                            <span>24/7 Support</span>
+                        </div>
+                        <div class="floating-card card-3">
+                            <i class="fas fa-brain text-warning"></i>
+                            <span>AI Powered</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-wave">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,60 1440,40 L1440,120 L0,120 Z" fill="#ffffff"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="trusted-section">
+        <div class="container">
+            <p class="text-center text-muted mb-4">Trusted by leading companies worldwide</p>
+            <div class="logo-carousel">
+                <div class="logo-track">
+                    <div class="logo-item"><i class="fab fa-google fa-2x"></i><span>Google</span></div>
+                    <div class="logo-item"><i class="fab fa-microsoft fa-2x"></i><span>Microsoft</span></div>
+                    <div class="logo-item"><i class="fab fa-amazon fa-2x"></i><span>Amazon</span></div>
+                    <div class="logo-item"><i class="fab fa-slack fa-2x"></i><span>Slack</span></div>
+                    <div class="logo-item"><i class="fab fa-shopify fa-2x"></i><span>Shopify</span></div>
+                    <div class="logo-item"><i class="fab fa-hubspot fa-2x"></i><span>HubSpot</span></div>
+                    <div class="logo-item"><i class="fab fa-stripe fa-2x"></i><span>Stripe</span></div>
+                    <div class="logo-item"><i class="fab fa-salesforce fa-2x"></i><span>Salesforce</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Features</span>
+                <h2 class="section-title">Everything You Need to <span class="text-gradient">Automate Sales</span></h2>
+                <p class="section-subtitle">Powerful AI tools designed to convert visitors into customers automatically</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4>Smart AI Conversations</h4>
+                        <p>Natural language processing that understands customer intent and provides human-like responses instantly.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon icon-green">
+                            <i class="fas fa-funnel-dollar"></i>
+                        </div>
+                        <h4>Lead Qualification</h4>
+                        <p>Automatically qualify leads based on custom criteria and route hot prospects directly to your sales team.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-icon icon-purple">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h4>Easy Integration</h4>
+                        <p>Connect with your existing CRM, email, and tools. One-click integration with 100+ platforms.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-icon icon-orange">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h4>Analytics Dashboard</h4>
+                        <p>Real-time analytics and insights to track conversations, conversions, and customer satisfaction scores.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-icon icon-red">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h4>Multi-Language Support</h4>
+                        <p>Serve customers in 50+ languages with automatic detection and seamless translation capabilities.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="500">
+                        <div class="feature-icon icon-teal">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4>Enterprise Security</h4>
+                        <p>SOC 2 compliant with end-to-end encryption, GDPR ready, and advanced data protection protocols.</p>
+                        <a href="#" class="feature-link">Learn more <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">How It Works</span>
+                <h2 class="section-title">Get Started in <span class="text-gradient">3 Simple Steps</span></h2>
+                <p class="section-subtitle">Launch your AI sales assistant in minutes, not months</p>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="steps-container">
+                        <div class="step-item active" data-step="1">
+                            <div class="step-number">01</div>
+                            <div class="step-content">
+                                <h4>Register Your Company</h4>
+                                <p>Create your account, add your company details, and customize your chatbot's personality to match your brand voice.</p>
+                            </div>
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <div class="step-number">02</div>
+                            <div class="step-content">
+                                <h4>Train Your AI</h4>
+                                <p>Upload your product catalog, FAQs, and sales scripts. Our AI learns your business in minutes and starts selling.</p>
+                            </div>
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <div class="step-number">03</div>
+                            <div class="step-content">
+                                <h4>Deploy & Scale</h4>
+                                <p>Add one line of code to your website and watch your sales grow. Scale from 10 to 10 million conversations effortlessly.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="step-visual">
+                        <div class="step-image-container" id="stepImageContainer">
+                            <div class="step-screen active" id="screen1">
+                                <div class="mock-dashboard">
+                                    <div class="mock-header">
+                                        <div class="mock-dots">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                        <span class="mock-url">app.botsalesai.com/register</span>
+                                    </div>
+                                    <div class="mock-body">
+                                        <div class="mock-form">
+                                            <h5><i class="fas fa-building me-2"></i>Company Registration</h5>
+                                            <div class="mock-input"></div>
+                                            <div class="mock-input"></div>
+                                            <div class="mock-input short"></div>
+                                            <div class="mock-btn"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-screen" id="screen2">
+                                <div class="mock-dashboard">
+                                    <div class="mock-header">
+                                        <div class="mock-dots">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                        <span class="mock-url">app.botsalesai.com/train</span>
+                                    </div>
+                                    <div class="mock-body">
+                                        <div class="mock-training">
+                                            <h5><i class="fas fa-brain me-2"></i>AI Training</h5>
+                                            <div class="progress-bar-mock">
+                                                <div class="progress-fill"></div>
+                                            </div>
+                                            <p class="mock-status">Training 87% complete...</p>
+                                            <div class="mock-tags">
+                                                <span>Products</span>
+                                                <span>FAQ</span>
+                                                <span>Pricing</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-screen" id="screen3">
+                                <div class="mock-dashboard">
+                                    <div class="mock-header">
+                                        <div class="mock-dots">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                        <span class="mock-url">app.botsalesai.com/dashboard</span>
+                                    </div>
+                                    <div class="mock-body">
+                                        <div class="mock-analytics">
+                                            <h5><i class="fas fa-chart-line me-2"></i>Live Dashboard</h5>
+                                            <div class="mini-stats">
+                                                <div class="mini-stat">
+                                                    <span class="num">2,459</span>
+                                                    <span class="label">Chats</span>
+                                                </div>
+                                                <div class="mini-stat">
+                                                    <span class="num text-success">+340%</span>
+                                                    <span class="label">Sales</span>
+                                                </div>
+                                            </div>
+                                            <div class="mock-chart">
+                                                <div class="bar" style="height:30%"></div>
+                                                <div class="bar" style="height:50%"></div>
+                                                <div class="bar" style="height:40%"></div>
+                                                <div class="bar" style="height:70%"></div>
+                                                <div class="bar" style="height:60%"></div>
+                                                <div class="bar" style="height:90%"></div>
+                                                <div class="bar" style="height:85%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner Section -->
+    <section class="ad-banner-section">
+        <div class="container">
+            <div class="ad-banner">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <h2>🚀 Limited Time Offer: Get 3 Months Free!</h2>
+                        <p>Sign up today and receive 3 months of our Pro plan absolutely free. No credit card required.</p>
+                    </div>
+                    <div class="col-lg-4 text-lg-end">
+                        <button class="btn btn-light btn-lg" onclick="openModal('registerModal')">
+                            Claim Offer <i class="fas fa-gift ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="ad-decoration">
+                    <div class="ad-circle c1"></div>
+                    <div class="ad-circle c2"></div>
+                    <div class="ad-circle c3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Pricing</span>
+                <h2 class="section-title">Simple, Transparent <span class="text-gradient">Pricing</span></h2>
+                <p class="section-subtitle">Choose the plan that fits your business. Upgrade or downgrade anytime.</p>
+                <div class="pricing-toggle">
+                    <span class="active">Monthly</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="pricingToggle">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span>Annual <span class="save-badge">Save 20%</span></span>
+                </div>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h4>Starter</h4>
+                            <p>Perfect for small businesses</p>
+                        </div>
+                        <div class="pricing-price">
+                            <span class="currency">₱</span>
+                            <span class="amount monthly-price">2,799</span>
+                            <span class="amount annual-price" style="display:none">2,239</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 1,000 conversations/month</li>
+                            <li><i class="fas fa-check"></i> 1 Chatbot</li>
+                            <li><i class="fas fa-check"></i> Basic Analytics</li>
+                            <li><i class="fas fa-check"></i> Email Support</li>
+                            <li><i class="fas fa-check"></i> 5 Languages</li>
+                            <li class="disabled"><i class="fas fa-times"></i> Custom Branding</li>
+                            <li class="disabled"><i class="fas fa-times"></i> API Access</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100" onclick="openModal('registerModal')">Start Free Trial</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card popular">
+                        <div class="popular-badge">Most Popular</div>
+                        <div class="pricing-header">
+                            <h4>Professional</h4>
+                            <p>For growing businesses</p>
+                        </div>
+                        <div class="pricing-price">
+                            <span class="currency">₱</span>
+                            <span class="amount monthly-price">8,499</span>
+                            <span class="amount annual-price" style="display:none">6,799</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> 10,000 conversations/month</li>
+                            <li><i class="fas fa-check"></i> 5 Chatbots</li>
+                            <li><i class="fas fa-check"></i> Advanced Analytics</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                            <li><i class="fas fa-check"></i> 25 Languages</li>
+                            <li><i class="fas fa-check"></i> Custom Branding</li>
+                            <li><i class="fas fa-check"></i> API Access</li>
+                        </ul>
+                        <button class="btn btn-primary w-100 btn-glow" onclick="openModal('registerModal')">Start Free Trial</button>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="pricing-card">
+                        <div class="pricing-header">
+                            <h4>Enterprise</h4>
+                            <p>For large organizations</p>
+                        </div>
+                        <div class="pricing-price">
+                            <span class="currency">₱</span>
+                            <span class="amount monthly-price">22,999</span>
+                            <span class="amount annual-price" style="display:none">18,399</span>
+                            <span class="period">/month</span>
+                        </div>
+                        <ul class="pricing-features">
+                            <li><i class="fas fa-check"></i> Unlimited conversations</li>
+                            <li><i class="fas fa-check"></i> Unlimited Chatbots</li>
+                            <li><i class="fas fa-check"></i> Enterprise Analytics</li>
+                            <li><i class="fas fa-check"></i> 24/7 Dedicated Support</li>
+                            <li><i class="fas fa-check"></i> 50+ Languages</li>
+                            <li><i class="fas fa-check"></i> White Label</li>
+                            <li><i class="fas fa-check"></i> Custom Integration</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100" onclick="openModal('registerModal')">Contact Sales</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Testimonials</span>
+                <h2 class="section-title">What Our <span class="text-gradient">Clients Say</span></h2>
+                <p class="section-subtitle">Join hundreds of companies that transformed their sales with BotSales AI</p>
+            </div>
+            <div class="testimonials-slider" id="testimonialSlider">
+                <div class="row g-4">
+                    <div class="col-lg-4 col-md-6">
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"BotSales AI increased our conversion rate by 340% in the first month. The AI understands our products better than most of our sales reps!"</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #667eea, #764ba2)">
+                                    <span>SK</span>
+                                </div>
+                                <div>
+                                    <h6>Sarah Kim</h6>
+                                    <span>CEO, TechVision Inc.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                            </div>
+                            <p>"Implementation took 15 minutes. Within a week, our bot was handling 80% of customer inquiries and closing deals while we sleep."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #f093fb, #f5576c)">
+                                    <span>MR</span>
+                                </div>
+                                <div>
+                                    <h6>Michael Rodriguez</h6>
+                                    <span>VP Sales, CloudBase</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-6">
+                        <div class="testimonial-card">
+                            <div class="stars">
+                                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p>"The multilingual support is a game-changer. We're now serving customers in 20 countries without hiring additional staff. ROI is incredible."</p>
+                            <div class="testimonial-author">
+                                <div class="author-avatar" style="background: linear-gradient(135deg, #4facfe, #00f2fe)">
+                                    <span>EW</span>
+                                </div>
+                                <div>
+                                    <h6>Emily Watson</h6>
+                                    <span>Director, GlobalTrade Co.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <span class="section-badge">Contact Us</span>
+                    <h2 class="section-title text-start">Let's Talk About Your <span class="text-gradient">Growth</span></h2>
+                    <p class="mb-4">Have questions? Our team is ready to help you find the perfect solution for your business.</p>
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6>Email Us</h6>
+                                <p>hello@botsalesai.com</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6>Call Us</h6>
+                                <p>+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6>Visit Us</h6>
+                                <p>123 AI Street, San Francisco, CA</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <form class="contact-form" id="contactForm">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="contactName" placeholder="Your Name" required>
+                                    <label for="contactName">Your Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="email" class="form-control" id="contactEmail" placeholder="Email" required>
+                                    <label for="contactEmail">Email Address</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <input type="text" class="form-control" id="contactCompany" placeholder="Company">
+                                    <label for="contactCompany">Company Name</label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-floating">
+                                    <select class="form-select" id="contactSubject">
+                                        <option selected>Select a topic</option>
+                                        <option>General Inquiry</option>
+                                        <option>Sales</option>
+                                        <option>Technical Support</option>
+                                        <option>Partnership</option>
+                                    </select>
+                                    <label for="contactSubject">Subject</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-floating">
+                                    <textarea class="form-control" id="contactMessage" placeholder="Message" style="height: 130px" required></textarea>
+                                    <label for="contactMessage">Your Message</label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary btn-lg w-100 btn-glow">
+                                    Send Message <i class="fas fa-paper-plane ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="footer-brand">
+                        <h3><i class="fas fa-robot me-2"></i>Bot<span class="text-gradient">Sales</span> AI</h3>
+                        <p>Empowering businesses with intelligent AI chatbot solutions that drive sales and enhance customer experiences.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Product</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">API Docs</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Company</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Support</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Status</a></li>
+                        <li><a href="#">Community</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5>Legal</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Security</a></li>
+                        <li><a href="#">GDPR</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BotSales AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-container">
+            <button class="modal-close" onclick="closeModal('loginModal')">&times;</button>
+            <div class="modal-content-custom">
+                <div class="modal-left">
+                    <div class="modal-illustration">
+                        <i class="fas fa-robot fa-4x mb-3"></i>
+                        <h3>Welcome Back!</h3>
+                        <p>Log in to manage your AI chatbots and view your sales analytics dashboard.</p>
+                        <div class="modal-features-list">
+                            <div><i class="fas fa-check-circle"></i> Real-time analytics</div>
+                            <div><i class="fas fa-check-circle"></i> Manage chatbots</div>
+                            <div><i class="fas fa-check-circle"></i> Track conversations</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-right">
+                    <h2>Company Login</h2>
+                    <p class="text-muted mb-4">Enter your credentials to access your dashboard</p>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group-custom">
+                            <label for="loginEmail">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <input type="email" id="loginEmail" class="form-control-custom" placeholder="company@example.com" required>
+                            <div class="input-error" id="loginEmailError"></div>
+                        </div>
+                        <div class="form-group-custom">
+                            <label for="loginPassword">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="password-wrapper">
+                                <input type="password" id="loginPassword" class="form-control-custom" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('loginPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="input-error" id="loginPasswordError"></div>
+                        </div>
+                        <div class="form-options">
+                            <label class="custom-checkbox">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                Remember me
+                            </label>
+                            <a href="#" class="forgot-link">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 btn-submit btn-glow">
+                            <span class="btn-text">Log In</span>
+                            <span class="btn-loader" style="display:none">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </span>
+                        </button>
+                        <div class="divider">
+                            <span>or continue with</span>
+                        </div>
+                        <div class="social-login">
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-google"></i>
+                            </button>
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-microsoft"></i>
+                            </button>
+                            <button type="button" class="social-btn">
+                                <i class="fab fa-linkedin"></i>
+                            </button>
+                        </div>
+                        <p class="switch-form">
+                            Don't have an account? <a href="#" onclick="switchModal('loginModal','registerModal')">Register here</a>
+                        </p>
+                        <div class="admin-login-option">
+                             <span>Are you an administrator?</span>
+
+                            <a href="admin.html?login=1" class="admin-login-btn">
+                            <i class="fas fa-user-shield"></i>
+                            Admin Login
+                        </a>
+                    </div>
+                    </form>
+                    <div class="form-success" id="loginSuccess" style="display:none">
+                        <i class="fas fa-check-circle fa-3x text-success mb-3"></i>
+                        <h3>Login Successful!</h3>
+                        <p>Redirecting to your dashboard...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-container register-modal">
+            <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            <div class="modal-content-custom">
+                <div class="modal-left">
+                    <div class="modal-illustration">
+                        <i class="fas fa-rocket fa-4x mb-3"></i>
+                        <h3>Start Growing Today!</h3>
+                        <p>Join 500+ companies already using BotSales AI to automate their sales process.</p>
+                        <div class="modal-features-list">
+                            <div><i class="fas fa-check-circle"></i> 14-day free trial</div>
+                            <div><i class="fas fa-check-circle"></i> No credit card required</div>
+                            <div><i class="fas fa-check-circle"></i> Cancel anytime</div>
+                            <div><i class="fas fa-check-circle"></i> Full feature access</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-right">
+                    <h2>Register Company</h2>
+                    <p class="text-muted mb-4">Create your account to get started</p>
+                    
+                    <!-- Progress Steps -->
+                    <div class="register-progress">
+                        <div class="progress-step active" data-step="1">
+                            <div class="step-dot">1</div>
+                            <span>Company</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="2">
+                            <div class="step-dot">2</div>
+                            <span>Account</span>
+                        </div>
+                        <div class="progress-line"></div>
+                        <div class="progress-step" data-step="3">
+                            <div class="step-dot">3</div>
+                            <span>Complete</span>
+                        </div>
+                    </div>
+
+                    <form id="registerForm" onsubmit="handleRegister(event)">
+                        <!-- Step 1: Company Info -->
+                        <div class="form-step active" id="regStep1">
+                            <div class="form-group-custom">
+                                <label for="companyName">
+                                    <i class="fas fa-building"></i> Company Name
+                                </label>
+                                <input type="text" id="companyName" class="form-control-custom" placeholder="Acme Corporation" required>
+                                <div class="input-error" id="companyNameError"></div>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="industry">
+                                    <i class="fas fa-industry"></i> Industry
+                                </label>
+                                <select id="industry" class="form-control-custom" required>
+                                    <option value="">Select your industry</option>
+                                    <option value="technology">Technology</option>
+                                    <option value="ecommerce">E-Commerce</option>
+                                    <option value="healthcare">Healthcare</option>
+                                    <option value="finance">Finance</option>
+                                    <option value="education">Education</option>
+                                    <option value="real-estate">Real Estate</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="companySize">
+                                    <i class="fas fa-users"></i> Company Size
+                                </label>
+                                <select id="companySize" class="form-control-custom" required>
+                                    <option value="">Select company size</option>
+                                    <option value="1-10">1-10 employees</option>
+                                    <option value="11-50">11-50 employees</option>
+                                    <option value="51-200">51-200 employees</option>
+                                    <option value="201-1000">201-1000 employees</option>
+                                    <option value="1000+">1000+ employees</option>
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary w-100 btn-submit" onclick="nextStep(2)">
+                                Continue <i class="fas fa-arrow-right ms-2"></i>
+                            </button>
+                        </div>
+
+                        <!-- Step 2: Account Info -->
+                        <div class="form-step" id="regStep2">
+                            <div class="form-group-custom">
+                                <label for="regName">
+                                    <i class="fas fa-user"></i> Full Name
+                                </label>
+                                <input type="text" id="regName" class="form-control-custom" placeholder="John Doe" required>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="regEmail">
+                                    <i class="fas fa-envelope"></i> Work Email
+                                </label>
+                                <input type="email" id="regEmail" class="form-control-custom" placeholder="john@company.com" required>
+                                <div class="input-error" id="regEmailError"></div>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="regPhone">
+                                    <i class="fas fa-phone"></i> Phone Number
+                                </label>
+                                <input type="tel" id="regPhone" class="form-control-custom" placeholder="+1 (555) 000-0000">
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="regPassword">
+                                    <i class="fas fa-lock"></i> Password
+                                </label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="regPassword" class="form-control-custom" placeholder="Min. 8 characters" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('regPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="password-strength" id="passwordStrength">
+                                    <div class="strength-bar"><span></span></div>
+                                    <small></small>
+                                </div>
+                            </div>
+                            <div class="form-group-custom">
+                                <label for="regConfirmPassword">
+                                    <i class="fas fa-lock"></i> Confirm Password
+                                </label>
+                                <div class="password-wrapper">
+                                    <input type="password" id="regConfirmPassword" class="form-control-custom" placeholder="Re-enter password" required>
+                                    <button type="button" class="password-toggle" onclick="togglePassword('regConfirmPassword')">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="input-error" id="confirmPasswordError"></div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary flex-fill" onclick="prevStep(1)">
+                                    <i class="fas fa-arrow-left me-2"></i> Back
+                                </button>
+                                <button type="submit" class="btn btn-primary flex-fill btn-submit btn-glow">
+                                    <span class="btn-text">Create Account</span>
+                                    <span class="btn-loader" style="display:none">
+                                        <i class="fas fa-spinner fa-spin"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Success -->
+                        <div class="form-step" id="regStep3">
+                            <div class="register-success">
+                                <div class="success-animation">
+                                    <div class="success-checkmark">
+                                        <i class="fas fa-check"></i>
+                                    </div>
+                                </div>
+                                <h3>Registration Complete! 🎉</h3>
+                                <p>Welcome aboard! Your account has been created successfully.</p>
+                                <div class="success-details">
+                                    <p><strong>Company:</strong> <span id="successCompany"></span></p>
+                                    <p><strong>Email:</strong> <span id="successEmail"></span></p>
+                                </div>
+                                <button type="button" class="btn btn-primary w-100 btn-glow" onclick="switchModal('registerModal','loginModal')">
+                                    Go to Login <i class="fas fa-arrow-right ms-2"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <p class="switch-form" id="regSwitchText">
+                            Already have an account? <a href="#" onclick="switchModal('registerModal','loginModal')">Log in here</a>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Demo Video Modal -->
+    <div class="modal-overlay" id="demoModal">
+        <div class="modal-container demo-modal-container">
+            <button class="modal-close" onclick="closeModal('demoModal')">&times;</button>
+            <div class="demo-content">
+                <div class="demo-placeholder">
+                    <i class="fas fa-play-circle fa-5x mb-3"></i>
+                    <h3>Product Demo</h3>
+                    <p>See how BotSales AI can transform your sales process in just 2 minutes.</p>
+                    <div class="demo-features-row">
+                        <div><i class="fas fa-clock"></i> 2 min watch</div>
+                        <div><i class="fas fa-closed-captioning"></i> Subtitles</div>
+                        <div><i class="fas fa-hd"></i> HD Quality</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <div class="floating-chat-btn" id="chatBtn" onclick="toggleChatWidget()">
+        <i class="fas fa-comment-dots"></i>
+        <span class="chat-notification">1</span>
+    </div>
+
+    <!-- Mini Chat Widget -->
+    <div class="mini-chat-widget" id="chatWidget">
+        <div class="mini-chat-header">
+            <div class="d-flex align-items-center">
+                <div class="chat-avatar-small">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0">BotSales AI</h6>
+                    <small><span class="online-dot"></span> Online</small>
+                </div>
+            </div>
+            <button onclick="toggleChatWidget()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mini-chat-body" id="chatBody">
+            <div class="chat-msg bot">
+                <p>👋 Hi there! I'm the BotSales AI assistant. How can I help you today?</p>
+                <span class="msg-time">Just now</span>
+            </div>
+        </div>
+        <div class="mini-chat-input">
+            <input type="text" id="chatInput" placeholder="Type a message..." onkeypress="if(event.key==='Enter')sendChat()">
+            <button onclick="sendChat()"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotSales AI - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+    <!-- Login Gate -->
+    <div id="adminLoginGate" class="admin-login-gate">
+        <div class="login-container">
+            <div class="login-left">
+                <div class="login-brand">
+                    <i class="fas fa-robot"></i>
+                    <h2>Bot<span>Sales</span> AI</h2>
+                </div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage your chatbots, connect your email & Facebook, and track your sales performance.</p>
+                <div class="login-features">
+                    <div><i class="fas fa-envelope"></i> Email Integration</div>
+                    <div><i class="fab fa-facebook"></i> Facebook Connection</div>
+                    <div><i class="fas fa-chart-line"></i> Analytics Dashboard</div>
+                    <div><i class="fas fa-robot"></i> Bot Management</div>
+                </div>
+                <div class="login-illustration">
+                    <div class="float-icon i1"><i class="fas fa-envelope"></i></div>
+                    <div class="float-icon i2"><i class="fab fa-facebook-f"></i></div>
+                    <div class="float-icon i3"><i class="fas fa-comment-dots"></i></div>
+                    <div class="float-icon i4"><i class="fas fa-chart-bar"></i></div>
+                    <div class="float-icon i5"><i class="fas fa-cog"></i></div>
+                </div>
+            </div>
+            <div class="login-right">
+                <div class="login-form-wrapper">
+                    <h3>Welcome Back</h3>
+                    <p class="text-muted">Sign in to your admin dashboard</p>
+                    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                        <div class="form-group-admin">
+                            <label><i class="fas fa-envelope"></i> Email Address</label>
+                            <input type="email" id="adminEmail" placeholder="admin@company.com" required>
+                            <span class="input-hint">Use your registered company email</span>
+                        </div>
+                        <div class="form-group-admin">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <div class="password-input-wrap">
+                                <input type="password" id="adminPassword" placeholder="Enter your password" required>
+                                <button type="button" onclick="toggleAdminPassword()">
+                                    <i class="fas fa-eye" id="passToggleIcon"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-check-row">
+                            <label class="custom-check">
+                                <input type="checkbox" checked>
+                                <span class="checkmark-admin"></span>
+                                Remember me
+                            </label>
+                            <a href="#">Forgot password?</a>
+                        </div>
+                        <button type="submit" class="btn-admin-login" id="loginBtn">
+                            <span class="btn-text">Sign In to Dashboard</span>
+                            <span class="btn-loading"><i class="fas fa-spinner fa-spin"></i></span>
+                        </button>
+                        <div class="login-error" id="loginError">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span></span>
+                        </div>
+                    </form>
+                    <div class="login-footer">
+                        <p>Don't have an account? <a href="index.html">Register here</a></p>
+                        <p><a href="index.html"><i class="fas fa-arrow-left"></i> Back to website</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display:none">
+        
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-robot"></i>
+                    <span>Bot<strong>Sales</strong></span>
+                </div>
+                <button class="sidebar-close" onclick="toggleSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">JD</div>
+                <div class="user-info">
+                    <h6 id="sidebarUserName">John Doe</h6>
+                    <span id="sidebarCompany">Acme Corp</span>
+                </div>
+                <span class="user-status online"></span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main Menu</div>
+                <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard', this)">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="chatbots" onclick="navigateTo('chatbots', this)">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbots</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="#" class="nav-item" data-page="conversations" onclick="navigateTo('conversations', this)">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Conversations</span>
+                    <span class="nav-badge success">12</span>
+                </a>
+
+                <div class="nav-label">Integrations</div>
+                <a href="#" class="nav-item" data-page="email" onclick="navigateTo('email', this)">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email Connection</span>
+                    <span class="connection-dot" id="emailStatusDot"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="facebook" onclick="navigateTo('facebook', this)">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook Page</span>
+                    <span class="connection-dot" id="fbStatusDot"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="integrations" onclick="navigateTo('integrations', this)">
+                    <i class="fas fa-plug"></i>
+                    <span>Other Integrations</span>
+                </a>
+
+                <div class="nav-label">Account</div>
+                <a href="#" class="nav-item" data-page="analytics" onclick="navigateTo('analytics', this)">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" onclick="navigateTo('settings', this)">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-page="team" onclick="navigateTo('team', this)">
+                    <i class="fas fa-users"></i>
+                    <span>Team</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="plan-info">
+                    <div class="plan-badge">PRO</div>
+                    <div>
+                        <small>Current Plan</small>
+                        <strong>Professional</strong>
+                    </div>
+                </div>
+                <button class="btn-logout" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="breadcrumb-nav">
+                        <span class="bc-home"><i class="fas fa-home"></i></span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span id="breadcrumbPage">Dashboard</span>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+                    <button class="topbar-icon" onclick="toggleNotifications()">
+                        <i class="fas fa-bell"></i>
+                        <span class="notif-dot"></span>
+                    </button>
+                    <div class="topbar-user" onclick="toggleUserMenu()">
+                        <div class="topbar-avatar" id="topbarAvatar">JD</div>
+                        <span id="topbarName">John</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="navigateTo('settings')"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" onclick="navigateTo('settings')"><i class="fas fa-cog"></i> Settings</a>
+                        <a href="index.html"><i class="fas fa-globe"></i> View Website</a>
+                        <hr>
+                        <a href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                    <!-- Notifications Dropdown -->
+                    <div class="notif-dropdown" id="notifDropdown">
+                        <div class="notif-header">
+                            <h6>Notifications</h6>
+                            <a href="#">Mark all read</a>
+                        </div>
+                        <div class="notif-list">
+                            <div class="notif-item unread">
+                                <div class="notif-icon bg-primary"><i class="fas fa-robot"></i></div>
+                                <div>
+                                    <p>New chatbot "Sales Bot" created successfully</p>
+                                    <small>2 minutes ago</small>
+                                </div>
+                            </div>
+                            <div class="notif-item unread">
+                                <div class="notif-icon bg-success"><i class="fas fa-envelope"></i></div>
+                                <div>
+                                    <p>Email integration connected successfully</p>
+                                    <small>1 hour ago</small>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon bg-info"><i class="fab fa-facebook"></i></div>
+                                <div>
+                                    <p>Facebook page linked - ready to receive messages</p>
+                                    <small>3 hours ago</small>
+                                </div>
+                            </div>
+                            <div class="notif-item">
+                                <div class="notif-icon bg-warning"><i class="fas fa-chart-line"></i></div>
+                                <div>
+                                    <p>Weekly analytics report is ready</p>
+                                    <small>1 day ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content Container -->
+            <div class="page-content">
+
+                <!-- ======================== DASHBOARD PAGE ======================== -->
+                <div class="page active" id="page-dashboard">
+                    <div class="page-header">
+                        <div>
+                            <h1>Dashboard</h1>
+                            <p>Welcome back! Here's what's happening with your chatbots.</p>
+                        </div>
+                        <div class="header-actions">
+                            <select class="filter-select">
+                                <option>Last 7 days</option>
+                                <option>Last 30 days</option>
+                                <option>Last 90 days</option>
+                                <option>This year</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-primary-light">
+                                    <i class="fas fa-comment-dots"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Total Conversations</span>
+                                    <h3 class="stat-value counter-up" data-count="2459">0</h3>
+                                    <span class="stat-change positive"><i class="fas fa-arrow-up"></i> 12.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-success-light">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Sales Generated</span>
+                                    <h3 class="stat-value">$<span class="counter-up" data-count="48750">0</span></h3>
+                                    <span class="stat-change positive"><i class="fas fa-arrow-up"></i> 24.3%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-warning-light">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Leads Captured</span>
+                                    <h3 class="stat-value counter-up" data-count="384">0</h3>
+                                    <span class="stat-change positive"><i class="fas fa-arrow-up"></i> 8.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xl-3 col-md-6">
+                            <div class="stat-card">
+                                <div class="stat-icon bg-info-light">
+                                    <i class="fas fa-smile"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-label">Satisfaction Rate</span>
+                                    <h3 class="stat-value"><span class="counter-up" data-count="96">0</span>%</h3>
+                                    <span class="stat-change positive"><i class="fas fa-arrow-up"></i> 2.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-4 mb-4">
+                        <!-- Chart -->
+                        <div class="col-lg-8">
+                            <div class="card-admin">
+                                <div class="card-admin-header">
+                                    <h5>Conversation Analytics</h5>
+                                    <div class="chart-legend">
+                                        <span><i class="fas fa-circle text-primary"></i> Conversations</span>
+                                        <span><i class="fas fa-circle text-success"></i> Conversions</span>
+                                    </div>
+                                </div>
+                                <div class="chart-container">
+                                    <div class="bar-chart" id="mainChart">
+                                        <!-- Generated by JS -->
+                                    </div>
+                                    <div class="chart-labels">
+                                        <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span>
+                                        <span>Fri</span><span>Sat</span><span>Sun</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Connection Status -->
+                        <div class="col-lg-4">
+                            <div class="card-admin">
+                                <div class="card-admin-header">
+                                    <h5>Connection Status</h5>
+                                </div>
+                                <div class="connection-status-list">
+                                    <div class="conn-item" onclick="navigateTo('email')">
+                                        <div class="conn-icon email-icon">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="conn-info">
+                                            <h6>Company Email</h6>
+                                            <p id="dashEmailStatus">Not connected</p>
+                                        </div>
+                                        <span class="conn-status" id="dashEmailBadge">
+                                            <i class="fas fa-times-circle"></i>
+                                        </span>
+                                    </div>
+                                    <div class="conn-item" onclick="navigateTo('facebook')">
+                                        <div class="conn-icon fb-icon">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </div>
+                                        <div class="conn-info">
+                                            <h6>Facebook Page</h6>
+                                            <p id="dashFbStatus">Not connected</p>
+                                        </div>
+                                        <span class="conn-status" id="dashFbBadge">
+                                            <i class="fas fa-times-circle"></i>
+                                        </span>
+                                    </div>
+                                    <div class="conn-item">
+                                        <div class="conn-icon whatsapp-icon">
+                                            <i class="fab fa-whatsapp"></i>
+                                        </div>
+                                        <div class="conn-info">
+                                            <h6>WhatsApp</h6>
+                                            <p>Coming soon</p>
+                                        </div>
+                                        <span class="conn-status pending">
+                                            <i class="fas fa-clock"></i>
+                                        </span>
+                                    </div>
+                                    <div class="conn-item">
+                                        <div class="conn-icon instagram-icon">
+                                            <i class="fab fa-instagram"></i>
+                                        </div>
+                                        <div class="conn-info">
+                                            <h6>Instagram</h6>
+                                            <p>Coming soon</p>
+                                        </div>
+                                        <span class="conn-status pending">
+                                            <i class="fas fa-clock"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Conversations & Active Bots -->
+                    <div class="row g-4">
+                        <div class="col-lg-7">
+                            <div class="card-admin">
+                                <div class="card-admin-header">
+                                    <h5>Recent Conversations</h5>
+                                    <a href="#" onclick="navigateTo('conversations')">View All</a>
+                                </div>
+                                <div class="table-responsive">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Visitor</th>
+                                                <th>Channel</th>
+                                                <th>Status</th>
+                                                <th>Time</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="user-cell-avatar" style="background:#4f46e5">SM</div>
+                                                        <div>
+                                                            <strong>Sarah M.</strong>
+                                                            <small>sarah@tech.com</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="channel-badge web">Web</span></td>
+                                                <td><span class="status-badge active">Active</span></td>
+                                                <td>2 min ago</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="user-cell-avatar" style="background:#0ea5e9">JR</div>
+                                                        <div>
+                                                            <strong>James R.</strong>
+                                                            <small>james@sales.co</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="channel-badge facebook"><i class="fab fa-facebook-f"></i> FB</span></td>
+                                                <td><span class="status-badge active">Active</span></td>
+                                                <td>5 min ago</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="user-cell-avatar" style="background:#10b981">AK</div>
+                                                        <div>
+                                                            <strong>Amy K.</strong>
+                                                            <small>amy@store.io</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="channel-badge email"><i class="fas fa-envelope"></i> Email</span></td>
+                                                <td><span class="status-badge resolved">Resolved</span></td>
+                                                <td>15 min ago</td>
+                                            </tr>
+                                            <tr>
+                                                <td>
+                                                    <div class="user-cell">
+                                                        <div class="user-cell-avatar" style="background:#f59e0b">MJ</div>
+                                                        <div>
+                                                            <strong>Mike J.</strong>
+                                                            <small>mike@corp.net</small>
+                                                        </div>
+                                                    </div>
+                                                </td>
+                                                <td><span class="channel-badge web">Web</span></td>
+                                                <td><span class="status-badge pending">Pending</span></td>
+                                                <td>32 min ago</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="card-admin">
+                                <div class="card-admin-header">
+                                    <h5>Active Chatbots</h5>
+                                    <a href="#" onclick="navigateTo('chatbots')">Manage</a>
+                                </div>
+                                <div class="bot-list">
+                                    <div class="bot-item">
+                                        <div class="bot-avatar"><i class="fas fa-robot"></i></div>
+                                        <div class="bot-info">
+                                            <h6>Sales Assistant</h6>
+                                            <small>Web Chat · Active</small>
+                                        </div>
+                                        <div class="bot-stats-mini">
+                                            <span>1,205 chats</span>
+                                            <div class="mini-bar"><div style="width:78%"></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="bot-item">
+                                        <div class="bot-avatar fb"><i class="fab fa-facebook-messenger"></i></div>
+                                        <div class="bot-info">
+                                            <h6>FB Support Bot</h6>
+                                            <small>Facebook · Active</small>
+                                        </div>
+                                        <div class="bot-stats-mini">
+                                            <span>843 chats</span>
+                                            <div class="mini-bar"><div style="width:55%"></div></div>
+                                        </div>
+                                    </div>
+                                    <div class="bot-item">
+                                        <div class="bot-avatar email-bot"><i class="fas fa-envelope"></i></div>
+                                        <div class="bot-info">
+                                            <h6>Email Responder</h6>
+                                            <small>Email · Active</small>
+                                        </div>
+                                        <div class="bot-stats-mini">
+                                            <span>411 chats</span>
+                                            <div class="mini-bar"><div style="width:32%"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== EMAIL CONNECTION PAGE ======================== -->
+                <div class="page" id="page-email">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-envelope me-2"></i>Email Connection</h1>
+                            <p>Connect your company email to send and receive automated messages through your chatbot.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <!-- Connection Status Card -->
+                            <div class="card-admin mb-4" id="emailConnectionCard">
+                                <div class="connection-banner" id="emailBanner">
+                                    <div class="connection-banner-icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="connection-banner-info">
+                                        <h4 id="emailBannerTitle">Email Not Connected</h4>
+                                        <p id="emailBannerDesc">Connect your company email to enable automated responses and lead notifications.</p>
+                                    </div>
+                                    <div class="connection-banner-status" id="emailBannerBadge">
+                                        <span class="badge-disconnected">Disconnected</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Email Setup Form -->
+                            <div class="card-admin" id="emailSetupCard">
+                                <div class="card-admin-header">
+                                    <h5><i class="fas fa-cog me-2"></i>Email Configuration</h5>
+                                </div>
+                                <form id="emailForm" onsubmit="connectEmail(event)">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Email Provider</label>
+                                                <select id="emailProvider" class="admin-input" onchange="fillEmailDefaults()">
+                                                    <option value="">Select provider</option>
+                                                    <option value="gmail">Gmail / Google Workspace</option>
+                                                    <option value="outlook">Outlook / Microsoft 365</option>
+                                                    <option value="yahoo">Yahoo Mail</option>
+                                                    <option value="custom">Custom SMTP</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Company Email Address</label>
+                                                <input type="email" id="emailAddress" class="admin-input" placeholder="support@yourcompany.com" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Display Name</label>
+                                                <input type="text" id="emailDisplayName" class="admin-input" placeholder="Company Support">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Email Password / App Password</label>
+                                                <div class="password-input-wrap">
+                                                    <input type="password" id="emailPassword" class="admin-input" placeholder="App password" required>
+                                                    <button type="button" onclick="toggleField('emailPassword')">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                </div>
+                                                <span class="input-hint">Use an app-specific password for better security</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- SMTP Settings -->
+                                        <div class="col-12" id="smtpSettings" style="display:none">
+                                            <div class="smtp-section">
+                                                <h6><i class="fas fa-server me-2"></i>SMTP Settings</h6>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group-admin">
+                                                            <label>SMTP Host</label>
+                                                            <input type="text" id="smtpHost" class="admin-input" placeholder="smtp.gmail.com">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group-admin">
+                                                            <label>SMTP Port</label>
+                                                            <input type="number" id="smtpPort" class="admin-input" placeholder="587">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group-admin">
+                                                            <label>Encryption</label>
+                                                            <select id="smtpEncryption" class="admin-input">
+                                                                <option value="tls">TLS</option>
+                                                                <option value="ssl">SSL</option>
+                                                                <option value="none">None</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="smtp-section mt-3">
+                                                <h6><i class="fas fa-inbox me-2"></i>IMAP Settings (Receiving)</h6>
+                                                <div class="row g-3">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group-admin">
+                                                            <label>IMAP Host</label>
+                                                            <input type="text" id="imapHost" class="admin-input" placeholder="imap.gmail.com">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group-admin">
+                                                            <label>IMAP Port</label>
+                                                            <input type="number" id="imapPort" class="admin-input" placeholder="993">
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3">
+                                                        <div class="form-group-admin">
+                                                            <label>Encryption</label>
+                                                            <select id="imapEncryption" class="admin-input">
+                                                                <option value="ssl">SSL</option>
+                                                                <option value="tls">TLS</option>
+                                                            </select>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Email Settings -->
+                                        <div class="col-12">
+                                            <div class="email-options">
+                                                <h6><i class="fas fa-sliders-h me-2"></i>Email Behavior</h6>
+                                                <div class="option-toggle">
+                                                    <div>
+                                                        <strong>Auto-respond to emails</strong>
+                                                        <p>AI will automatically reply to incoming customer emails</p>
+                                                    </div>
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="autoRespond" checked>
+                                                        <span class="slider-round"></span>
+                                                    </label>
+                                                </div>
+                                                <div class="option-toggle">
+                                                    <div>
+                                                        <strong>Forward to team</strong>
+                                                        <p>Forward complex queries to your support team</p>
+                                                    </div>
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="forwardTeam" checked>
+                                                        <span class="slider-round"></span>
+                                                    </label>
+                                                </div>
+                                                <div class="option-toggle">
+                                                    <div>
+                                                        <strong>Lead notifications</strong>
+                                                        <p>Get notified when a new lead is captured</p>
+                                                    </div>
+                                                    <label class="switch">
+                                                        <input type="checkbox" id="leadNotif" checked>
+                                                        <span class="slider-round"></span>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-12">
+                                            <div class="form-actions">
+                                                <button type="button" class="btn-admin-outline" onclick="testEmailConnection()">
+                                                    <i class="fas fa-vial me-2"></i>Test Connection
+                                                </button>
+                                                <button type="submit" class="btn-admin-primary" id="connectEmailBtn">
+                                                    <span class="btn-text"><i class="fas fa-link me-2"></i>Connect Email</span>
+                                                    <span class="btn-loading"><i class="fas fa-spinner fa-spin"></i></span>
+                                                </button>
+                                                <button type="button" class="btn-admin-danger" id="disconnectEmailBtn" style="display:none" onclick="disconnectEmail()">
+                                                    <i class="fas fa-unlink me-2"></i>Disconnect
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Email Sidebar Info -->
+                        <div class="col-lg-4">
+                            <div class="card-admin mb-4">
+                                <div class="card-admin-header">
+                                    <h5>Quick Guide</h5>
+                                </div>
+                                <div class="guide-steps">
+                                    <div class="guide-step">
+                                        <div class="guide-num">1</div>
+                                        <div>
+                                            <strong>Select Email Provider</strong>
+                                            <p>Choose your email service provider from the dropdown</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num">2</div>
+                                        <div>
+                                            <strong>Enter Credentials</strong>
+                                            <p>Use an app-specific password for secure connection</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num">3</div>
+                                        <div>
+                                            <strong>Test & Connect</strong>
+                                            <p>Test the connection before going live</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num">4</div>
+                                        <div>
+                                            <strong>Configure Behavior</strong>
+                                            <p>Set up auto-responses and notifications</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-admin">
+                                <div class="card-admin-header">
+                                    <h5>Email Stats</h5>
+                                </div>
+                                <div class="email-stats-mini">
+                                    <div class="estat">
+                                        <i class="fas fa-paper-plane text-primary"></i>
+                                        <div>
+                                            <strong id="emailsSent">0</strong>
+                                            <small>Sent</small>
+                                        </div>
+                                    </div>
+                                    <div class="estat">
+                                        <i class="fas fa-inbox text-success"></i>
+                                        <div>
+                                            <strong id="emailsReceived">0</strong>
+                                            <small>Received</small>
+                                        </div>
+                                    </div>
+                                    <div class="estat">
+                                        <i class="fas fa-reply text-info"></i>
+                                        <div>
+                                            <strong id="emailsAutoReplied">0</strong>
+                                            <small>Auto-replied</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== FACEBOOK CONNECTION PAGE ======================== -->
+                <div class="page" id="page-facebook">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fab fa-facebook me-2"></i>Facebook Page Connection</h1>
+                            <p>Connect your Facebook Business Page to handle customer messages with AI-powered responses.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <!-- FB Connection Banner -->
+                            <div class="card-admin mb-4" id="fbConnectionCard">
+                                <div class="connection-banner fb-banner" id="fbBanner">
+                                    <div class="connection-banner-icon fb-icon-large">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </div>
+                                    <div class="connection-banner-info">
+                                        <h4 id="fbBannerTitle">Facebook Page Not Connected</h4>
+                                        <p id="fbBannerDesc">Link your Facebook page to automate Messenger responses and capture leads.</p>
+                                    </div>
+                                    <div class="connection-banner-status" id="fbBannerBadge">
+                                        <span class="badge-disconnected">Disconnected</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FB Setup -->
+                            <div class="card-admin" id="fbSetupCard">
+                                <div class="card-admin-header">
+                                    <h5><i class="fab fa-facebook me-2"></i>Facebook Page Configuration</h5>
+                                </div>
+
+                                <!-- Connect with Facebook Button -->
+                                <div class="fb-connect-section" id="fbConnectSection">
+                                    <div class="fb-connect-prompt">
+                                        <div class="fb-icon-circle">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </div>
+                                        <h4>Connect Your Facebook Page</h4>
+                                        <p>Click below to securely connect your Facebook Business Page. We'll need permission to read and respond to messages on your behalf.</p>
+                                        
+                                        <div class="fb-permissions">
+                                            <h6>Required Permissions:</h6>
+                                            <div class="permission-list">
+                                                <div class="permission-item">
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                    <span>Read and manage Page messages</span>
+                                                </div>
+                                                <div class="permission-item">
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                    <span>Access Page information</span>
+                                                </div>
+                                                <div class="permission-item">
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                    <span>Send messages on behalf of Page</span>
+                                                </div>
+                                                <div class="permission-item">
+                                                    <i class="fas fa-check-circle text-success"></i>
+                                                    <span>Read Page insights and analytics</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <button class="btn-fb-connect" onclick="connectFacebook()">
+                                            <i class="fab fa-facebook-f me-2"></i>Connect with Facebook
+                                        </button>
+                                        <p class="fb-note"><i class="fas fa-shield-alt"></i> Your data is encrypted and secure</p>
+                                    </div>
+                                </div>
+
+                                <!-- FB Connected Settings (Hidden initially) -->
+                                <div class="fb-connected-section" id="fbConnectedSection" style="display:none">
+                                    <!-- Page Info -->
+                                    <div class="fb-page-info">
+                                        <div class="fb-page-avatar">
+                                            <i class="fab fa-facebook-f"></i>
+                                        </div>
+                                        <div class="fb-page-details">
+                                            <h5 id="fbPageName">Your Company Page</h5>
+                                            <p id="fbPageUrl">facebook.com/yourcompany</p>
+                                            <div class="fb-page-stats">
+                                                <span><i class="fas fa-thumbs-up"></i> <strong id="fbLikes">0</strong> Likes</span>
+                                                <span><i class="fas fa-users"></i> <strong id="fbFollowers">0</strong> Followers</span>
+                                            </div>
+                                        </div>
+                                        <span class="badge-connected">Connected</span>
+                                    </div>
+
+                                    <!-- FB Settings -->
+                                    <form id="fbSettingsForm">
+                                        <div class="row g-3 mt-3">
+                                            <div class="col-md-6">
+                                                <div class="form-group-admin">
+                                                    <label>Page ID</label>
+                                                    <input type="text" id="fbPageId" class="admin-input" readonly>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group-admin">
+                                                    <label>Page Access Token</label>
+                                                    <div class="password-input-wrap">
+                                                        <input type="password" id="fbAccessToken" class="admin-input" readonly>
+                                                        <button type="button" onclick="toggleField('fbAccessToken')">
+                                                            <i class="fas fa-eye"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group-admin">
+                                                    <label>Welcome Message</label>
+                                                    <textarea id="fbWelcomeMsg" class="admin-input" rows="3" placeholder="Hi! 👋 Welcome to our page. How can I help you today?">Hi! 👋 Welcome to our page. How can I help you today?</textarea>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group-admin">
+                                                    <label>Away Message</label>
+                                                    <textarea id="fbAwayMsg" class="admin-input" rows="3" placeholder="Thanks for reaching out! We'll get back to you shortly.">Thanks for reaching out! Our AI assistant will help you right away. For urgent matters, email us at support@company.com</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="email-options mt-3">
+                                            <h6><i class="fas fa-sliders-h me-2"></i>Messenger Settings</h6>
+                                            <div class="option-toggle">
+                                                <div>
+                                                    <strong>Auto-reply to messages</strong>
+                                                    <p>AI will automatically respond to Messenger messages</p>
+                                                </div>
+                                                <label class="switch">
+                                                    <input type="checkbox" id="fbAutoReply" checked>
+                                                    <span class="slider-round"></span>
+                                                </label>
+                                            </div>
+                                            <div class="option-toggle">
+                                                <div>
+                                                    <strong>Comment auto-reply</strong>
+                                                    <p>Auto-respond to comments on your page posts</p>
+                                                </div>
+                                                <label class="switch">
+                                                    <input type="checkbox" id="fbCommentReply">
+                                                    <span class="slider-round"></span>
+                                                </label>
+                                            </div>
+                                            <div class="option-toggle">
+                                                <div>
+                                                    <strong>Lead generation</strong>
+                                                    <p>Capture leads from Messenger conversations</p>
+                                                </div>
+                                                <label class="switch">
+                                                    <input type="checkbox" id="fbLeadGen" checked>
+                                                    <span class="slider-round"></span>
+                                                </label>
+                                            </div>
+                                            <div class="option-toggle">
+                                                <div>
+                                                    <strong>Send read receipts</strong>
+                                                    <p>Show customers that messages have been read</p>
+                                                </div>
+                                                <label class="switch">
+                                                    <input type="checkbox" id="fbReadReceipts" checked>
+                                                    <span class="slider-round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-actions mt-3">
+                                            <button type="button" class="btn-admin-primary" onclick="saveFbSettings()">
+                                                <i class="fas fa-save me-2"></i>Save Settings
+                                            </button>
+                                            <button type="button" class="btn-admin-danger" onclick="disconnectFacebook()">
+                                                <i class="fas fa-unlink me-2"></i>Disconnect Page
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- FB Sidebar -->
+                        <div class="col-lg-4">
+                            <div class="card-admin mb-4">
+                                <div class="card-admin-header">
+                                    <h5>Messenger Stats</h5>
+                                </div>
+                                <div class="email-stats-mini">
+                                    <div class="estat">
+                                        <i class="fab fa-facebook-messenger text-primary"></i>
+                                        <div>
+                                            <strong id="fbMsgReceived">0</strong>
+                                            <small>Messages</small>
+                                        </div>
+                                    </div>
+                                    <div class="estat">
+                                        <i class="fas fa-reply text-success"></i>
+                                        <div>
+                                            <strong id="fbMsgReplied">0</strong>
+                                            <small>Replied</small>
+                                        </div>
+                                    </div>
+                                    <div class="estat">
+                                        <i class="fas fa-user-plus text-warning"></i>
+                                        <div>
+                                            <strong id="fbLeadsCapt">0</strong>
+                                            <small>Leads</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-admin mb-4">
+                                <div class="card-admin-header">
+                                    <h5>Setup Guide</h5>
+                                </div>
+                                <div class="guide-steps">
+                                    <div class="guide-step">
+                                        <div class="guide-num fb-num">1</div>
+                                        <div>
+                                            <strong>Click Connect</strong>
+                                            <p>Authorize BotSales AI to access your Facebook Page</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num fb-num">2</div>
+                                        <div>
+                                            <strong>Select Page</strong>
+                                            <p>Choose which Facebook page to connect</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num fb-num">3</div>
+                                        <div>
+                                            <strong>Configure Bot</strong>
+                                            <p>Set up welcome messages and auto-reply rules</p>
+                                        </div>
+                                    </div>
+                                    <div class="guide-step">
+                                        <div class="guide-num fb-num">4</div>
+                                        <div>
+                                            <strong>Go Live!</strong>
+                                            <p>Your AI bot starts handling Messenger conversations</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-admin">
+                                <div class="help-box">
+                                    <i class="fas fa-question-circle fa-2x text-primary mb-3"></i>
+                                    <h6>Need Help?</h6>
+                                    <p>Check our detailed documentation or contact support for Facebook integration assistance.</p>
+                                    <button class="btn-admin-outline btn-sm w-100">
+                                        <i class="fas fa-book me-2"></i>View Docs
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== CHATBOTS PAGE ======================== -->
+                <div class="page" id="page-chatbots">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-robot me-2"></i>Chatbot Management</h1>
+                            <p>Create, configure, and manage your AI chatbots.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button class="btn-admin-primary" onclick="openCreateBot()">
+                                <i class="fas fa-plus me-2"></i>Create Bot
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-4" id="botGrid">
+                        <!-- Bot Cards Generated by JS -->
+                    </div>
+                </div>
+
+                <!-- ======================== CONVERSATIONS PAGE ======================== -->
+                <div class="page" id="page-conversations">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-comment-dots me-2"></i>Conversations</h1>
+                            <p>View and manage all chatbot conversations across channels.</p>
+                        </div>
+                        <div class="header-actions">
+                            <select class="filter-select">
+                                <option>All Channels</option>
+                                <option>Web Chat</option>
+                                <option>Facebook</option>
+                                <option>Email</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-admin">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Visitor</th>
+                                        <th>Channel</th>
+                                        <th>Last Message</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="conversationsTable">
+                                    <!-- Generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== ANALYTICS PAGE ======================== -->
+                <div class="page" id="page-analytics">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-chart-line me-2"></i>Analytics</h1>
+                            <p>Track performance across all your channels and chatbots.</p>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-3"><div class="stat-card"><div class="stat-icon bg-primary-light"><i class="fas fa-eye"></i></div><div class="stat-info"><span class="stat-label">Page Views</span><h3 class="stat-value">12,459</h3></div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><div class="stat-icon bg-success-light"><i class="fas fa-mouse-pointer"></i></div><div class="stat-info"><span class="stat-label">Bot Triggers</span><h3 class="stat-value">3,847</h3></div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><div class="stat-icon bg-warning-light"><i class="fas fa-percentage"></i></div><div class="stat-info"><span class="stat-label">Conv. Rate</span><h3 class="stat-value">24.3%</h3></div></div></div>
+                        <div class="col-md-3"><div class="stat-card"><div class="stat-icon bg-info-light"><i class="fas fa-clock"></i></div><div class="stat-info"><span class="stat-label">Avg. Response</span><h3 class="stat-value">1.2s</h3></div></div></div>
+                    </div>
+                    <div class="card-admin mt-4">
+                        <div class="card-admin-header"><h5>Channel Performance</h5></div>
+                        <div class="channel-perf-grid">
+                            <div class="channel-perf-item">
+                                <div class="cp-header"><i class="fas fa-globe text-primary"></i><h6>Web Chat</h6></div>
+                                <div class="cp-bar"><div class="cp-fill" style="width:78%"></div></div>
+                                <div class="cp-stats"><span>1,205 conversations</span><span>78%</span></div>
+                            </div>
+                            <div class="channel-perf-item">
+                                <div class="cp-header"><i class="fab fa-facebook text-primary"></i><h6>Facebook</h6></div>
+                                <div class="cp-bar"><div class="cp-fill fb-fill" style="width:55%"></div></div>
+                                <div class="cp-stats"><span>843 conversations</span><span>55%</span></div>
+                            </div>
+                            <div class="channel-perf-item">
+                                <div class="cp-header"><i class="fas fa-envelope text-success"></i><h6>Email</h6></div>
+                                <div class="cp-bar"><div class="cp-fill email-fill" style="width:32%"></div></div>
+                                <div class="cp-stats"><span>411 conversations</span><span>32%</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== SETTINGS PAGE ======================== -->
+                <div class="page" id="page-settings">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-cog me-2"></i>Settings</h1>
+                            <p>Manage your account and company settings.</p>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="card-admin mb-4">
+                                <div class="card-admin-header"><h5>Company Profile</h5></div>
+                                <form id="settingsForm" onsubmit="saveSettings(event)">
+                                    <div class="row g-3">
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Company Name</label>
+                                                <input type="text" id="setCompanyName" class="admin-input" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Website</label>
+                                                <input type="url" id="setWebsite" class="admin-input" placeholder="https://yourcompany.com">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Contact Email</label>
+                                                <input type="email" id="setEmail" class="admin-input" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="form-group-admin">
+                                                <label>Phone</label>
+                                                <input type="tel" id="setPhone" class="admin-input">
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <div class="form-group-admin">
+                                                <label>Company Description</label>
+                                                <textarea id="setDescription" class="admin-input" rows="3"></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <button type="submit" class="btn-admin-primary">
+                                                <i class="fas fa-save me-2"></i>Save Changes
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card-admin">
+                                <div class="card-admin-header"><h5>Danger Zone</h5></div>
+                                <div class="danger-zone">
+                                    <p>Once you delete your account, there is no going back.</p>
+                                    <button class="btn-admin-danger w-100">
+                                        <i class="fas fa-trash me-2"></i>Delete Account
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ======================== INTEGRATIONS PAGE ======================== -->
+                <div class="page" id="page-integrations">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-plug me-2"></i>Other Integrations</h1>
+                            <p>Connect additional tools and platforms.</p>
+                        </div>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon"><i class="fab fa-whatsapp"></i></div><h5>WhatsApp</h5><p>Connect WhatsApp Business</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon ig"><i class="fab fa-instagram"></i></div><h5>Instagram</h5><p>Instagram DM automation</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon slack"><i class="fab fa-slack"></i></div><h5>Slack</h5><p>Get notifications in Slack</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon hubspot"><i class="fab fa-hubspot"></i></div><h5>HubSpot</h5><p>Sync leads with HubSpot CRM</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon shopify"><i class="fab fa-shopify"></i></div><h5>Shopify</h5><p>E-commerce integration</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon zapier"><i class="fas fa-bolt"></i></div><h5>Zapier</h5><p>Connect 5000+ apps</p><span class="badge-coming">Coming Soon</span></div></div>
+                    </div>
+                </div>
+
+                <!-- ======================== TEAM PAGE ======================== -->
+                <div class="page" id="page-team">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-users me-2"></i>Team Members</h1>
+                            <p>Manage team access and roles.</p>
+                        </div>
+                        <div class="header-actions">
+                            <button
+                                type="button"
+                                class="btn-admin-primary"
+                                id="inviteMemberButton"
+                                onclick="openInviteMemberModal()"
+                            >
+                                <i class="fas fa-user-plus me-2"></i>
+                                Invite Member
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-admin">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead><tr><th>Member</th><th>Role</th><th>Status</th><th>Last Active</th><th>Actions</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><div class="user-cell"><div class="user-cell-avatar" style="background:#4f46e5">JD</div><div><strong>John Doe</strong><small>john@company.com</small></div></div></td>
+                                        <td><span class="role-badge admin">Admin</span></td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>Now</td>
+                                        <td><button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="user-cell"><div class="user-cell-avatar" style="background:#0ea5e9">JS</div><div><strong>Jane Smith</strong><small>jane@company.com</small></div></div></td>
+                                        <td><span class="role-badge editor">Editor</span></td>
+                                        <td><span class="status-badge active">Active</span></td>
+                                        <td>2 hrs ago</td>
+                                        <td><button class="btn-icon"><i class="fas fa-ellipsis-v"></i></button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Create Bot Modal -->
+    <div class="admin-modal-overlay" id="createBotModal">
+        <div class="admin-modal">
+            <div class="admin-modal-header">
+                <h4><i class="fas fa-robot me-2"></i>Create New Chatbot</h4>
+                <button onclick="closeAdminModal('createBotModal')">&times;</button>
+            </div>
+            <div class="admin-modal-body">
+                <form id="createBotForm" onsubmit="createBot(event)">
+                    <div class="form-group-admin">
+                        <label>Bot Name</label>
+                        <input type="text" id="botName" class="admin-input" placeholder="e.g., Sales Assistant" required>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Channel</label>
+                        <select id="botChannel" class="admin-input" required>
+                            <option value="web">Web Chat</option>
+                            <option value="facebook">Facebook Messenger</option>
+                            <option value="email">Email</option>
+                        </select>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Bot Personality</label>
+                        <select id="botPersonality" class="admin-input">
+                            <option value="professional">Professional</option>
+                            <option value="friendly">Friendly & Casual</option>
+                            <option value="formal">Formal</option>
+                        </select>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Welcome Message</label>
+                        <textarea id="botWelcome" class="admin-input" rows="3" placeholder="Hi! How can I help you today?">Hi! 👋 Welcome! How can I help you today?</textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-admin-outline" onclick="closeAdminModal('createBotModal')">Cancel</button>
+                        <button type="submit" class="btn-admin-primary"><i class="fas fa-plus me-2"></i>Create Bot</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Facebook Connect Modal (Simulated) -->
+    <div class="admin-modal-overlay" id="fbLoginModal">
+        <div class="admin-modal fb-login-modal">
+            <div class="fb-login-header">
+                <i class="fab fa-facebook fa-2x"></i>
+                <h4>Log in to Facebook</h4>
+            </div>
+            <div class="admin-modal-body">
+                <form onsubmit="completeFbLogin(event)">
+                    <div class="form-group-admin">
+                        <label>Email or Phone</label>
+                        <input type="text" id="fbLoginEmail" class="admin-input" placeholder="Email address or phone" required>
+                    </div>
+                    <div class="form-group-admin">
+                        <label>Password</label>
+                        <input type="password" id="fbLoginPassword" class="admin-input" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-fb-login-submit">Log In</button>
+                    <hr>
+                    <div class="fb-page-select" id="fbPageSelect" style="display:none">
+                        <h6>Select a Page to Connect:</h6>
+                        <div class="fb-page-option active" onclick="selectFbPage(this, 'My Business Page', '123456789')">
+                            <i class="fas fa-store"></i>
+                            <div>
+                                <strong>My Business Page</strong>
+                                <small>2,450 likes · Business</small>
+                            </div>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fb-page-option" onclick="selectFbPage(this, 'Product Store', '987654321')">
+                            <i class="fas fa-shopping-bag"></i>
+                            <div>
+                                <strong>Product Store</strong>
+                                <small>1,200 likes · E-Commerce</small>
+                            </div>
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <button type="button" class="btn-admin-primary w-100 mt-3" onclick="confirmFbPage()">
+                            <i class="fas fa-link me-2"></i>Connect Selected Page
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="admin-toast-container" id="adminToast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Invite Member Popup -->
+<div class="admin-modal-overlay" id="inviteMemberModal">
+    <div
+        class="admin-modal invite-member-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="inviteMemberTitle"
+    >
+        <div class="admin-modal-header">
+            <div>
+                <h4 id="inviteMemberTitle">
+                    <i class="fas fa-user-plus me-2"></i>
+                    Invite Team Member
+                </h4>
+
+                <p>Invite someone to your company dashboard.</p>
+            </div>
+
+            <button
+                type="button"
+                class="invite-modal-close"
+                onclick="closeInviteMemberModal()"
+                aria-label="Close popup"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div class="admin-modal-body">
+            <form id="inviteMemberForm">
+                <div class="form-group-admin">
+                    <label for="inviteName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="inviteName"
+                        class="admin-input"
+                        placeholder="Example: Maria Santos"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-admin">
+                    <label for="inviteEmail">Work Email</label>
+
+                    <input
+                        type="email"
+                        id="inviteEmail"
+                        class="admin-input"
+                        placeholder="maria@company.com"
+                        required
+                    >
+                </div>
+
+                <div class="form-group-admin">
+                    <label for="inviteRole">Role</label>
+
+                    <select
+                        id="inviteRole"
+                        class="admin-input"
+                        required
+                    >
+                        <option value="">Select a role</option>
+                        <option value="Editor">Editor</option>
+                        <option value="Support Agent">Support Agent</option>
+                        <option value="Viewer">Viewer</option>
+                    </select>
+                </div>
+
+                <div class="form-group-admin">
+                    <label for="inviteMessage">
+                        Message
+                        <small>(optional)</small>
+                    </label>
+
+                    <textarea
+                        id="inviteMessage"
+                        class="admin-input"
+                        rows="3"
+                        placeholder="Write a short invitation message..."
+                    ></textarea>
+                </div>
+
+                <div class="invite-info">
+                    <i class="fas fa-circle-info"></i>
+
+                    <span>
+                        The new member will be added with an invited status.
+                    </span>
+                </div>
+
+                <div class="invite-modal-actions">
+                    <button
+                        type="button"
+                        class="btn-admin-outline"
+                        onclick="closeInviteMemberModal()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-admin-primary"
+                        id="sendInvitationButton"
+                    >
+                        <span class="normal-text">
+                            <i class="fas fa-paper-plane me-2"></i>
+                            Send Invitation
+                        </span>
+
+                        <span class="loading-text">
+                            <i class="fas fa-spinner fa-spin me-2"></i>
+                            Sending...
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+    <script src="admin-script.js"></script>
+</body>
+</html>
