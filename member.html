@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BotSales AI - Member Dashboard</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="memberstyl.css">
+</head>
+<body>
+
+    <!-- Mobile Top Bar -->
+    <div class="mobile-topbar d-lg-none">
+        <button class="sidebar-toggle-btn" id="sidebarToggle">
+            <i class="bi bi-list"></i>
+        </button>
+        <div class="mobile-brand">
+            <i class="bi bi-robot"></i>
+            <span>BotSales</span>
+        </div>
+        <div class="mobile-profile">
+            <div class="avatar avatar-sm bg-primary text-white">M</div>
+        </div>
+    </div>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="brand">
+                <div class="brand-icon">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <span class="brand-text">BotSales</span>
+            </div>
+            <button class="sidebar-close d-lg-none" id="sidebarClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Member Profile -->
+        <div class="sidebar-profile">
+            <div class="avatar bg-primary text-white">M</div>
+            <div class="profile-info">
+                <h6 class="profile-name">Team Member</h6>
+                <span class="profile-email">member@company.com</span>
+            </div>
+            <span class="status-dot online"></span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-section-title">MAIN MENU</span>
+                <a href="#conversations" class="nav-link active" data-page="conversations">
+                    <i class="bi bi-chat-dots-fill"></i>
+                    <span>Conversations</span>
+                    <span class="badge bg-primary rounded-pill">8</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">INTEGRATION</span>
+                <a href="#email" class="nav-link" data-page="email">
+                    <i class="bi bi-envelope-fill"></i>
+                    <span>Email Connection</span>
+                    <span class="integration-dot pending"></span>
+                </a>
+                <a href="#facebook" class="nav-link" data-page="facebook">
+                    <i class="bi bi-facebook"></i>
+                    <span>Facebook Page</span>
+                    <span class="integration-dot pending"></span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-section-title">ACCOUNT</span>
+                <a href="#analytics" class="nav-link" data-page="analytics">
+                    <i class="bi bi-graph-up"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#settings" class="nav-link" data-page="settings">
+                    <i class="bi bi-gear-fill"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-footer">
+            <div class="member-plan">
+                <span class="plan-label">Member Role</span>
+                <span class="plan-badge">TEAM</span>
+            </div>
+            <a href="index.html" class="btn-logout" id="logoutBtn">
+                <i class="bi bi-box-arrow-left"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Navigation Bar -->
+        <header class="top-navbar">
+            <div class="navbar-left">
+                <nav class="breadcrumb-nav">
+                    <i class="bi bi-house-fill"></i>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current" id="currentPageTitle">Conversations</span>
+                </nav>
+            </div>
+            <div class="navbar-right">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search..." id="searchInput">
+                </div>
+                <button class="nav-icon-btn" id="notificationBtn">
+                    <i class="bi bi-bell-fill"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="nav-profile">
+                    <div class="avatar avatar-sm bg-primary text-white">M</div>
+                    <span class="nav-profile-name d-none d-md-inline">Member</span>
+                    <i class="bi bi-chevron-down"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Page Content Area -->
+        <div class="content-area">
+            <!-- ===================== CONVERSATIONS PAGE ===================== -->
+            <div class="page-content active" id="page-conversations">
+                <!-- Page Header -->
+                <div class="page-header fade-in">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <i class="bi bi-chat-dots-fill"></i>
+                            Conversations
+                        </h1>
+                        <p class="page-subtitle">View and manage your assigned chatbot conversations across channels.</p>
+                    </div>
+                    <div class="page-header-right">
+                        <div class="filter-dropdown">
+                            <select class="form-select" id="channelFilter">
+                                <option value="all">All Channels</option>
+                                <option value="web">Web</option>
+                                <option value="fb">Facebook</option>
+                                <option value="email">Email</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card fade-in" style="animation-delay: 0.1s;">
+                            <div class="stat-icon bg-primary-soft text-primary">
+                                <i class="bi bi-chat-dots"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-number" data-count="8">0</h3>
+                                <span class="stat-label">Total Chats</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card fade-in" style="animation-delay: 0.2s;">
+                            <div class="stat-icon bg-success-soft text-success">
+                                <i class="bi bi-check-circle"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-number" data-count="3">0</h3>
+                                <span class="stat-label">Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card fade-in" style="animation-delay: 0.3s;">
+                            <div class="stat-icon bg-warning-soft text-warning">
+                                <i class="bi bi-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-number" data-count="2">0</h3>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="stat-card fade-in" style="animation-delay: 0.4s;">
+                            <div class="stat-icon bg-info-soft text-info">
+                                <i class="bi bi-check2-all"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 class="stat-number" data-count="3">0</h3>
+                                <span class="stat-label">Resolved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversations Table -->
+                <div class="table-container fade-in" style="animation-delay: 0.6s;">
+                    <div class="table-header">
+                        <h5><i class="bi bi-list-ul"></i> All Conversations</h5>
+                        <div class="table-actions">
+                            <button class="btn btn-outline-secondary btn-sm" id="refreshBtn">
+                                <i class="bi bi-arrow-clockwise"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table conversation-table" id="conversationTable">
+                            <thead>
+                                <tr>
+                                    <th>VISITOR</th>
+                                    <th>CHANNEL</th>
+                                    <th>LAST MESSAGE</th>
+                                    <th>STATUS</th>
+                                    <th>DURATION</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="conversationBody">
+                                <!-- Rows injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- Empty State -->
+                    <div class="empty-state d-none" id="emptyState">
+                        <img src="https://illustrations.popsy.co/blue/falling.svg" alt="No results" class="empty-img">
+                        <h5>No conversations found</h5>
+                        <p>Try adjusting your search or filter to find what you're looking for.</p>
+                    </div>
+                </div>
+            </div>
+
+           <!-- ===================== EMAIL PAGE ===================== -->
+            <div class="page-content" id="page-email">
+                <div class="page-header fade-in">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <i class="bi bi-envelope-fill"></i>
+                            Email Connection
+                        </h1>
+                        <p class="page-subtitle">Manage your email integration settings.</p>
+                    </div>
+                </div>
+                <div class="waiting-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="waiting-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <h3>Waiting for Admin Invitation</h3>
+                    <p>You don't have access to Email Connection yet. Please wait for your admin to invite you to the team and grant integration permissions.</p>
+                    <div class="waiting-status">
+                        <span class="waiting-dot"></span>
+                        Pending Admin Approval
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== FACEBOOK PAGE ===================== -->
+        <div class="page-content" id="page-facebook">
+            <div class="page-header fade-in">
+                <div class="page-header-left">
+                    <h1 class="page-title">
+                        <i class="bi bi-facebook"></i>
+                        Facebook Page
+                    </h1>
+                    <p class="page-subtitle">Manage your Facebook Messenger integration.</p>
+                </div>
+            </div>
+            <div class="waiting-card fade-in" style="animation-delay: 0.2s;">
+                <div class="waiting-icon">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <h3>Waiting for Admin Invitation</h3>
+                <p>You don't have access to Facebook Page integration yet. Please wait for your admin to invite you to the team and grant integration permissions.</p>
+                <div class="waiting-status">
+                    <span class="waiting-dot"></span>
+                    Pending Admin Approval
+                </div>
+            </div>
+        </div>
+            <!-- ===================== ANALYTICS PAGE ===================== -->
+            <div class="page-content" id="page-analytics">
+                <div class="page-header fade-in">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <i class="bi bi-graph-up"></i>
+                            Analytics
+                        </h1>
+                        <p class="page-subtitle">Track your conversation performance and metrics.</p>
+                    </div>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <div class="analytics-card fade-in" style="animation-delay: 0.1s;">
+                            <div class="analytics-header">
+                                <span>Avg. Response Time</span>
+                                <i class="bi bi-clock text-primary"></i>
+                            </div>
+                            <h2 class="analytics-value">2.4 min</h2>
+                            <div class="analytics-trend up">
+                                <i class="bi bi-arrow-up"></i> 12% from last week
+                            </div>
+                            <div class="analytics-bar">
+                                <div class="analytics-bar-fill" style="width: 72%;" data-width="72"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="analytics-card fade-in" style="animation-delay: 0.2s;">
+                            <div class="analytics-header">
+                                <span>Customer Satisfaction</span>
+                                <i class="bi bi-emoji-smile text-success"></i>
+                            </div>
+                            <h2 class="analytics-value">94%</h2>
+                            <div class="analytics-trend up">
+                                <i class="bi bi-arrow-up"></i> 3% from last week
+                            </div>
+                            <div class="analytics-bar">
+                                <div class="analytics-bar-fill bg-success" style="width: 94%;" data-width="94"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="analytics-card fade-in" style="animation-delay: 0.3s;">
+                            <div class="analytics-header">
+                                <span>Resolution Rate</span>
+                                <i class="bi bi-check-circle text-info"></i>
+                            </div>
+                            <h2 class="analytics-value">87%</h2>
+                            <div class="analytics-trend down">
+                                <i class="bi bi-arrow-down"></i> 2% from last week
+                            </div>
+                            <div class="analytics-bar">
+                                <div class="analytics-bar-fill bg-info" style="width: 87%;" data-width="87"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Weekly Chart Placeholder -->
+                <div class="chart-container fade-in" style="animation-delay: 0.4s;">
+                    <h5 class="chart-title"><i class="bi bi-bar-chart-fill"></i> Weekly Conversations</h5>
+                    <div class="chart-bars" id="weeklyChart">
+                        <div class="chart-bar-group" data-day="Mon">
+                            <div class="chart-bar" data-height="60"></div>
+                            <span>Mon</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Tue">
+                            <div class="chart-bar" data-height="85"></div>
+                            <span>Tue</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Wed">
+                            <div class="chart-bar" data-height="45"></div>
+                            <span>Wed</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Thu">
+                            <div class="chart-bar" data-height="90"></div>
+                            <span>Thu</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Fri">
+                            <div class="chart-bar" data-height="70"></div>
+                            <span>Fri</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Sat">
+                            <div class="chart-bar" data-height="30"></div>
+                            <span>Sat</span>
+                        </div>
+                        <div class="chart-bar-group" data-day="Sun">
+                            <div class="chart-bar" data-height="20"></div>
+                            <span>Sun</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===================== SETTINGS PAGE ===================== -->
+            <div class="page-content" id="page-settings">
+                <div class="page-header fade-in">
+                    <div class="page-header-left">
+                        <h1 class="page-title">
+                            <i class="bi bi-gear-fill"></i>
+                            Settings
+                        </h1>
+                        <p class="page-subtitle">Manage your account preferences.</p>
+                    </div>
+                </div>
+                <div class="settings-container">
+                    <!-- Profile Settings -->
+                    <div class="settings-card fade-in" style="animation-delay: 0.1s;">
+                        <h5 class="settings-card-title"><i class="bi bi-person-fill"></i> Profile Settings</h5>
+                        <div class="settings-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" value="Team Member">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" value="member@company.com">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Role</label>
+                                    <input type="text" class="form-control" value="Team Member" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">Timezone</label>
+                                    <select class="form-select">
+                                        <option>UTC +8 (Asia/Manila)</option>
+                                        <option>UTC -5 (US/Eastern)</option>
+                                        <option>UTC +0 (UTC)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Notification Settings -->
+                    <div class="settings-card fade-in" style="animation-delay: 0.2s;">
+                        <h5 class="settings-card-title"><i class="bi bi-bell-fill"></i> Notifications</h5>
+                        <div class="settings-toggles">
+                            <div class="settings-toggle-item">
+                                <div>
+                                    <h6>Email Notifications</h6>
+                                    <p>Receive email alerts for new conversations</p>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </div>
+                            <div class="settings-toggle-item">
+                                <div>
+                                    <h6>Sound Alerts</h6>
+                                    <p>Play sound when new message arrives</p>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" checked>
+                                </div>
+                            </div>
+                            <div class="settings-toggle-item">
+                                <div>
+                                    <h6>Desktop Notifications</h6>
+                                    <p>Show browser push notifications</p>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Save Button -->
+                    <div class="settings-actions fade-in" style="animation-delay: 0.3s;">
+                        <button class="btn btn-primary" id="saveSettingsBtn">
+                            <i class="bi bi-check-lg"></i> Save Changes
+                        </button>
+                        <button class="btn btn-outline-secondary">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Chat Detail Modal -->
+    <div class="modal fade" id="chatModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-chat-header">
+                        <div class="avatar bg-primary text-white" id="modalAvatar">SM</div>
+                        <div>
+                            <h5 class="modal-title" id="modalName">Sarah Mitchell</h5>
+                            <span class="modal-email" id="modalEmail">sarah@tech.com</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="chat-messages" id="chatMessages">
+                        <!-- Chat messages injected by JS -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="chat-input-area">
+                        <input type="text" class="form-control" placeholder="Type a message..." id="chatInput">
+                        <button class="btn btn-primary" id="sendMsgBtn">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Dropdown (Toast) -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-header">
+            <h6>Notifications</h6>
+            <button class="btn btn-link btn-sm" id="clearNotifs">Clear all</button>
+        </div>
+        <div class="notification-list" id="notificationList">
+            <div class="notification-item unread">
+                <div class="notification-icon bg-primary-soft text-primary">
+                    <i class="bi bi-chat-dots"></i>
+                </div>
+                <div class="notification-content">
+                    <p>New message from <strong>Sarah Mitchell</strong></p>
+                    <span class="notification-time">2 min ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon bg-success-soft text-success">
+                    <i class="bi bi-check-circle"></i>
+                </div>
+                <div class="notification-content">
+                    <p>Conversation with <strong>Amy Kim</strong> resolved</p>
+                    <span class="notification-time">15 min ago</span>
+                </div>
+            </div>
+            <div class="notification-item unread">
+                <div class="notification-icon bg-warning-soft text-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                </div>
+                <div class="notification-content">
+                    <p>Pending conversation needs attention</p>
+                    <span class="notification-time">1 hour ago</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="memberscript.js"></script>
+</body>
+</html>
