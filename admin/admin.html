@@ -7,7 +7,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="admin-style.css">
+    <link rel="stylesheet" href="../css/admin-style.css">
 </head>
 <body>
 
@@ -105,63 +105,52 @@
             </div>
 
             <nav class="sidebar-nav">
-    <div class="nav-label">Main Menu</div>
-    <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard', this)">
-        <i class="fas fa-th-large"></i>
-        <span>Dashboard</span>
-    </a>
-    <a href="#" class="nav-item" data-page="inbox" onclick="navigateTo('inbox', this)">
-        <i class="fas fa-inbox"></i>
-        <span>Unified Inbox</span>
-        <span class="nav-badge">5</span>
-    </a>
-    <a href="#" class="nav-item" data-page="chatbots" onclick="navigateTo('chatbots', this)">
-        <i class="fas fa-robot"></i>
-        <span>Chatbots</span>
-        <span class="nav-badge">3</span>
-    </a>
+                <div class="nav-label">Main Menu</div>
+                <a href="#" class="nav-item active" data-page="dashboard" onclick="navigateTo('dashboard', this)">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="chatbots" onclick="navigateTo('chatbots', this)">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbots</span>
+                    <span class="nav-badge">3</span>
+                </a>
+                <a href="#" class="nav-item" data-page="conversations" onclick="navigateTo('conversations', this)">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Conversations</span>
+                    <span class="nav-badge success">12</span>
+                </a>
 
+                <div class="nav-label">Integrations</div>
+                <a href="#" class="nav-item" data-page="email" onclick="navigateTo('email', this)">
+                    <i class="fas fa-envelope"></i>
+                    <span>Email Connection</span>
+                    <span class="connection-dot" id="emailStatusDot"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="facebook" onclick="navigateTo('facebook', this)">
+                    <i class="fab fa-facebook"></i>
+                    <span>Facebook Page</span>
+                    <span class="connection-dot" id="fbStatusDot"></span>
+                </a>
+                <a href="#" class="nav-item" data-page="integrations" onclick="navigateTo('integrations', this)">
+                    <i class="fas fa-plug"></i>
+                    <span>Other Integrations</span>
+                </a>
 
-    <div class="nav-label">Integrations</div>
-    <a href="#" class="nav-item" data-page="email" onclick="navigateTo('email', this)">
-        <i class="fas fa-envelope"></i>
-        <span>Email Connection</span>
-        <span class="connection-dot" id="emailStatusDot"></span>
-    </a>
-    <a href="#" class="nav-item" data-page="facebook" onclick="navigateTo('facebook', this)">
-        <i class="fab fa-facebook"></i>
-        <span>Facebook Page</span>
-        <span class="connection-dot" id="fbStatusDot"></span>
-    </a>
-    <a href="#" class="nav-item" data-page="whatsapp" onclick="navigateTo('whatsapp', this)">
-        <i class="fab fa-whatsapp"></i>
-        <span>WhatsApp</span>
-        <span class="connection-dot" id="waStatusDot"></span>
-    </a>
-    <a href="#" class="nav-item" data-page="instagram" onclick="navigateTo('instagram', this)">
-        <i class="fab fa-instagram"></i>
-        <span>Instagram</span>
-        <span class="connection-dot" id="igStatusDot"></span>
-    </a>
-    <a href="#" class="nav-item" data-page="integrations" onclick="navigateTo('integrations', this)">
-        <i class="fas fa-plug"></i>
-        <span>Other Integrations</span>
-    </a>
-
-    <div class="nav-label">Account</div>
-    <a href="#" class="nav-item" data-page="analytics" onclick="navigateTo('analytics', this)">
-        <i class="fas fa-chart-line"></i>
-        <span>Analytics</span>
-    </a>
-    <a href="#" class="nav-item" data-page="settings" onclick="navigateTo('settings', this)">
-        <i class="fas fa-cog"></i>
-        <span>Settings</span>
-    </a>
-    <a href="#" class="nav-item" data-page="team" onclick="navigateTo('team', this)">
-        <i class="fas fa-users"></i>
-        <span>Team</span>
-    </a>
-</nav>
+                <div class="nav-label">Account</div>
+                <a href="#" class="nav-item" data-page="analytics" onclick="navigateTo('analytics', this)">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="settings" onclick="navigateTo('settings', this)">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item" data-page="team" onclick="navigateTo('team', this)">
+                    <i class="fas fa-users"></i>
+                    <span>Team</span>
+                </a>
+            </nav>
 
             <div class="sidebar-footer">
                 <div class="plan-info">
@@ -257,156 +246,6 @@
 
             <!-- Page Content Container -->
             <div class="page-content">
-
-                <!-- ======================== UNIFIED INBOX PAGE ======================== -->
-<div class="page" id="page-inbox">
-    <div class="page-header">
-        <div>
-            <h1><i class="fas fa-inbox me-2"></i>Inbox</h1>
-            <p>Respond to messages, set up automations and more.</p>
-        </div>
-        <div class="header-actions">
-            <button class="btn-messaging-ad" onclick="openMessagingAd()">
-                <i class="fas fa-bullhorn me-2"></i>Create messaging ad
-            </button>
-            <button class="inbox-icon-btn" title="Automations">
-                <i class="fas fa-bolt"></i>
-            </button>
-            <button class="inbox-icon-btn" title="Analytics">
-                <i class="fas fa-chart-bar"></i>
-            </button>
-            <button class="inbox-icon-btn" title="Status">
-                <i class="fas fa-circle-check text-success"></i>
-            </button>
-        </div>
-    </div>
-
-    <!-- Channel Tabs -->
-    <div class="inbox-tabs">
-        <button class="inbox-tab active" data-channel="all" onclick="switchInboxChannel(this, 'all')">
-            All messages
-        </button>
-        <button class="inbox-tab" data-channel="messenger" onclick="switchInboxChannel(this, 'messenger')">
-            <i class="fab fa-facebook-messenger"></i> Messenger
-        </button>
-        <button class="inbox-tab" data-channel="instagram" onclick="switchInboxChannel(this, 'instagram')">
-            <i class="fab fa-instagram"></i> Instagram 
-            <span class="tab-dot"></span>
-        </button>
-        <button class="inbox-tab" data-channel="whatsapp" onclick="switchInboxChannel(this, 'whatsapp')">
-            <i class="fab fa-whatsapp"></i> WhatsApp 
-            <span class="tab-badge-new">New</span>
-        </button>
-        <button class="inbox-tab" data-channel="email" onclick="switchInboxChannel(this, 'email')">
-            <i class="fas fa-envelope"></i> Email
-        </button>
-    </div>
-
-    <!-- Inbox Layout -->
-    <div class="inbox-container">
-        
-        <!-- LEFT: Conversations List -->
-        <div class="inbox-left">
-            <div class="inbox-search-row">
-                <div class="inbox-search">
-                    <i class="fas fa-search"></i>
-                    <input type="text" placeholder="Search" id="inboxSearchInput" onkeyup="filterInboxMessages()">
-                </div>
-                <button class="inbox-manage-btn">
-                    <i class="fas fa-layer-group me-1"></i> Manage
-                </button>
-            </div>
-
-            <div class="inbox-filters">
-                <button class="inbox-filter active" onclick="filterByStatus(this, 'unread')">Unread</button>
-                <button class="inbox-filter" onclick="filterByStatus(this, 'priority')">Priority</button>
-                <button class="inbox-filter" onclick="filterByStatus(this, 'ad-replies')">Ad replies</button>
-                <button class="inbox-filter-icon">
-                    <i class="fas fa-sliders-h"></i>
-                </button>
-            </div>
-
-            <!-- Connect Prompt Card -->
-            <div class="inbox-connect-card" id="inboxConnectCard">
-                <div class="connect-card-header">
-                    <i class="fas fa-share-nodes connect-card-icon"></i>
-                    <strong>Connect Your Channels</strong>
-                    <button class="collapse-btn" onclick="toggleConnectCard()">
-                        <i class="fas fa-chevron-up" id="connectCardArrow"></i>
-                    </button>
-                </div>
-                <div class="connect-card-body" id="connectCardBody">
-                    <p>Connect Instagram, WhatsApp, or Email to manage all your comments and direct messages in one Inbox.</p>
-                    <div class="connect-card-actions">
-                        <button class="btn-inbox-outline" onclick="toggleConnectCard()">Not now</button>
-                        <button class="btn-inbox-primary" onclick="navigateTo('instagram')">Connect</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Conversations List -->
-            <div class="inbox-conversations" id="inboxConversations">
-                <!-- Rendered by JS -->
-            </div>
-        </div>
-
-        <!-- RIGHT: Chat/Empty View -->
-        <div class="inbox-right" id="inboxRight">
-            <!-- Empty State -->
-            <div class="inbox-empty" id="inboxEmpty">
-                <div class="empty-chat-illustration">
-                    <div class="chat-bubble bubble-1"></div>
-                    <div class="chat-bubble bubble-2"></div>
-                    <div class="chat-bubble bubble-3"></div>
-                    <div class="chat-bubble bubble-4"></div>
-                </div>
-                <h4>Select a conversation</h4>
-                <p>Choose a message from the list to start responding</p>
-
-                <!-- Ad Card -->
-                <div class="inbox-ad-card">
-                    <div class="ad-badge"><i class="fas fa-star"></i> Featured</div>
-                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&h=200&fit=crop" alt="AI Automation">
-                    <div class="ad-content">
-                        <h5>🚀 Boost sales with AI automation</h5>
-                        <p>Auto-reply to 95% of messages across all channels. Try Pro free for 14 days.</p>
-                        <button class="btn-inbox-primary">Upgrade to Pro</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Active Chat View -->
-            <div class="inbox-chat-view" id="inboxChatView" style="display:none">
-                <div class="chat-header">
-                    <div class="chat-header-user">
-                        <div class="chat-avatar" id="chatAvatar">SM</div>
-                        <div>
-                            <h6 id="chatUserName">Sarah Mitchell</h6>
-                            <small id="chatUserChannel"><i class="fab fa-facebook-messenger"></i> Messenger · Online</small>
-                        </div>
-                    </div>
-                    <div class="chat-header-actions">
-                        <button class="inbox-icon-btn"><i class="fas fa-phone"></i></button>
-                        <button class="inbox-icon-btn"><i class="fas fa-video"></i></button>
-                        <button class="inbox-icon-btn"><i class="fas fa-info-circle"></i></button>
-                    </div>
-                </div>
-                <div class="chat-messages" id="chatMessages">
-                    <!-- Rendered by JS -->
-                </div>
-                <div class="chat-input-area">
-                    <button class="chat-icon-btn"><i class="fas fa-plus"></i></button>
-                    <button class="chat-icon-btn"><i class="fas fa-image"></i></button>
-                    <button class="chat-icon-btn"><i class="fas fa-smile"></i></button>
-                    <input type="text" id="chatInputField" placeholder="Type a message..." onkeypress="if(event.key==='Enter') sendChatMessage()">
-                    <button class="chat-send-btn" onclick="sendChatMessage()">
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
                 <!-- ======================== DASHBOARD PAGE ======================== -->
                 <div class="page active" id="page-dashboard">
@@ -1198,229 +1037,6 @@
                         </div>
                     </div>
                 </div>
-                <!-- ======================== WHATSAPP CONNECTION PAGE ======================== -->
-<div class="page" id="page-whatsapp">
-    <div class="page-header">
-        <div>
-            <h1><i class="fab fa-whatsapp me-2"></i>WhatsApp Connection</h1>
-            <p>Connect your WhatsApp Business account to automate responses.</p>
-        </div>
-    </div>
-
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <!-- WA Connection Banner -->
-            <div class="card-admin mb-4">
-                <div class="connection-banner wa-banner">
-                    <div class="connection-banner-icon wa-icon-large">
-                        <i class="fab fa-whatsapp"></i>
-                    </div>
-                    <div class="connection-banner-info">
-                        <h4>WhatsApp Not Connected</h4>
-                        <p>Link your WhatsApp Business to automate chats and capture leads.</p>
-                    </div>
-                    <div class="connection-banner-status">
-                        <span class="badge-disconnected">Disconnected</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- WA Setup -->
-            <div class="card-admin">
-                <div class="card-admin-header">
-                    <h5><i class="fab fa-whatsapp me-2"></i>WhatsApp Configuration</h5>
-                </div>
-                <div class="fb-connect-section">
-                    <div class="fb-connect-prompt">
-                        <div class="fb-icon-circle wa-icon-circle">
-                            <i class="fab fa-whatsapp"></i>
-                        </div>
-                        <h4>Connect WhatsApp Business</h4>
-                        <p>Click below to securely connect your WhatsApp Business API. We'll need permission to read and respond to messages.</p>
-                        
-                        <div class="fb-permissions">
-                            <h6>Required Permissions:</h6>
-                            <div class="permission-list">
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Read and manage WhatsApp messages</span>
-                                </div>
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Access business profile information</span>
-                                </div>
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Send messages on behalf of your number</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button class="btn-fb-connect btn-wa-connect" onclick="connectWhatsApp()">
-                            <i class="fab fa-whatsapp me-2"></i>Connect with WhatsApp
-                        </button>
-                        <p class="fb-note"><i class="fas fa-shield-alt"></i> Your data is encrypted and secure</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- WA Sidebar -->
-        <div class="col-lg-4">
-            <div class="card-admin mb-4">
-                <div class="card-admin-header">
-                    <h5>WhatsApp Stats</h5>
-                </div>
-                <div class="email-stats-mini">
-                    <div class="estat">
-                        <i class="fab fa-whatsapp" style="color: #25d366"></i>
-                        <div><strong>0</strong><small>Messages</small></div>
-                    </div>
-                    <div class="estat">
-                        <i class="fas fa-reply text-success"></i>
-                        <div><strong>0</strong><small>Replied</small></div>
-                    </div>
-                    <div class="estat">
-                        <i class="fas fa-user-plus text-warning"></i>
-                        <div><strong>0</strong><small>Leads</small></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-admin mb-4">
-                <div class="card-admin-header">
-                    <h5>Setup Guide</h5>
-                </div>
-                <div class="guide-steps">
-                    <div class="guide-step">
-                        <div class="guide-num wa-num">1</div>
-                        <div><strong>Click Connect</strong><p>Authorize BotSales AI via Meta</p></div>
-                    </div>
-                    <div class="guide-step">
-                        <div class="guide-num wa-num">2</div>
-                        <div><strong>Select Number</strong><p>Choose your business number</p></div>
-                    </div>
-                    <div class="guide-step">
-                        <div class="guide-num wa-num">3</div>
-                        <div><strong>Go Live!</strong><p>AI starts handling WA chats</p></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- ======================== INSTAGRAM CONNECTION PAGE ======================== -->
-<div class="page" id="page-instagram">
-    <div class="page-header">
-        <div>
-            <h1><i class="fab fa-instagram me-2"></i>Instagram Connection</h1>
-            <p>Connect your Instagram Professional account for DM automation.</p>
-        </div>
-    </div>
-
-    <div class="row g-4">
-        <div class="col-lg-8">
-            <!-- IG Connection Banner -->
-            <div class="card-admin mb-4">
-                <div class="connection-banner ig-banner">
-                    <div class="connection-banner-icon ig-icon-large">
-                        <i class="fab fa-instagram"></i>
-                    </div>
-                    <div class="connection-banner-info">
-                        <h4>Instagram Not Connected</h4>
-                        <p>Link your Instagram profile to automate DMs and replies.</p>
-                    </div>
-                    <div class="connection-banner-status">
-                        <span class="badge-disconnected">Disconnected</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- IG Setup -->
-            <div class="card-admin">
-                <div class="card-admin-header">
-                    <h5><i class="fab fa-instagram me-2"></i>Instagram Configuration</h5>
-                </div>
-                <div class="fb-connect-section">
-                    <div class="fb-connect-prompt">
-                        <div class="fb-icon-circle ig-icon-circle">
-                            <i class="fab fa-instagram"></i>
-                        </div>
-                        <h4>Connect Your Instagram</h4>
-                        <p>Click below to securely connect your Instagram Professional Account.</p>
-                        
-                        <div class="fb-permissions">
-                            <h6>Required Permissions:</h6>
-                            <div class="permission-list">
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Read and manage Instagram DMs</span>
-                                </div>
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Manage comments on your posts</span>
-                                </div>
-                                <div class="permission-item">
-                                    <i class="fas fa-check-circle text-success"></i>
-                                    <span>Access basic profile information</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <button class="btn-fb-connect btn-ig-connect" onclick="connectInstagram()">
-                            <i class="fab fa-instagram me-2"></i>Connect with Instagram
-                        </button>
-                        <p class="fb-note"><i class="fas fa-shield-alt"></i> Your data is encrypted and secure</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- IG Sidebar -->
-        <div class="col-lg-4">
-            <div class="card-admin mb-4">
-                <div class="card-admin-header">
-                    <h5>Instagram Stats</h5>
-                </div>
-                <div class="email-stats-mini">
-                    <div class="estat">
-                        <i class="fab fa-instagram" style="color: #e1306c"></i>
-                        <div><strong>0</strong><small>DMs</small></div>
-                    </div>
-                    <div class="estat">
-                        <i class="fas fa-reply text-success"></i>
-                        <div><strong>0</strong><small>Replied</small></div>
-                    </div>
-                    <div class="estat">
-                        <i class="fas fa-comment-dots text-primary"></i>
-                        <div><strong>0</strong><small>Comments</small></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-admin mb-4">
-                <div class="card-admin-header">
-                    <h5>Setup Guide</h5>
-                </div>
-                <div class="guide-steps">
-                    <div class="guide-step">
-                        <div class="guide-num ig-num">1</div>
-                        <div><strong>Click Connect</strong><p>Authorize via Facebook Login</p></div>
-                    </div>
-                    <div class="guide-step">
-                        <div class="guide-num ig-num">2</div>
-                        <div><strong>Select Profile</strong><p>Choose your IG account</p></div>
-                    </div>
-                    <div class="guide-step">
-                        <div class="guide-num ig-num">3</div>
-                        <div><strong>Go Live!</strong><p>AI starts handling Instagram</p></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
 
                 <!-- ======================== CHATBOTS PAGE ======================== -->
                 <div class="page" id="page-chatbots">
@@ -1441,6 +1057,42 @@
                     </div>
                 </div>
 
+                <!-- ======================== CONVERSATIONS PAGE ======================== -->
+                <div class="page" id="page-conversations">
+                    <div class="page-header">
+                        <div>
+                            <h1><i class="fas fa-comment-dots me-2"></i>Conversations</h1>
+                            <p>View and manage all chatbot conversations across channels.</p>
+                        </div>
+                        <div class="header-actions">
+                            <select class="filter-select">
+                                <option>All Channels</option>
+                                <option>Web Chat</option>
+                                <option>Facebook</option>
+                                <option>Email</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-admin">
+                        <div class="table-responsive">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Visitor</th>
+                                        <th>Channel</th>
+                                        <th>Last Message</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="conversationsTable">
+                                    <!-- Generated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
 
                 <!-- ======================== ANALYTICS PAGE ======================== -->
                 <div class="page" id="page-analytics">
@@ -1554,6 +1206,8 @@
                         </div>
                     </div>
                     <div class="row g-4">
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon"><i class="fab fa-whatsapp"></i></div><h5>WhatsApp</h5><p>Connect WhatsApp Business</p><span class="badge-coming">Coming Soon</span></div></div>
+                        <div class="col-md-4"><div class="integration-card"><div class="integ-icon ig"><i class="fab fa-instagram"></i></div><h5>Instagram</h5><p>Instagram DM automation</p><span class="badge-coming">Coming Soon</span></div></div>
                         <div class="col-md-4"><div class="integration-card"><div class="integ-icon slack"><i class="fab fa-slack"></i></div><h5>Slack</h5><p>Get notifications in Slack</p><span class="badge-coming">Coming Soon</span></div></div>
                         <div class="col-md-4"><div class="integration-card"><div class="integ-icon hubspot"><i class="fab fa-hubspot"></i></div><h5>HubSpot</h5><p>Sync leads with HubSpot CRM</p><span class="badge-coming">Coming Soon</span></div></div>
                         <div class="col-md-4"><div class="integration-card"><div class="integ-icon shopify"><i class="fab fa-shopify"></i></div><h5>Shopify</h5><p>E-commerce integration</p><span class="badge-coming">Coming Soon</span></div></div>
@@ -1821,6 +1475,6 @@
         </div>
     </div>
 </div>
-    <script src="admin-script.js"></script>
+    <script src="../script/admin-script.js"></script>
 </body>
 </html>

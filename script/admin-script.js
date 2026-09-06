@@ -20,6 +20,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initDashboardCounters();
     generateChart();
     generateBots();
+    generateConversations();
 });
 
 function loadState() {
@@ -593,6 +594,43 @@ function deleteBot(id) {
 }
 
 // ============================================
+// CONVERSATIONS
+// ============================================
+function generateConversations() {
+    const conversations = [
+        { name: 'Sarah Mitchell', email: 'sarah@tech.com', initials: 'SM', color: '#4f46e5', channel: 'web', channelLabel: 'Web', msg: 'I want to know about pricing...', status: 'active', time: '2 min ago', duration: '5:23' },
+        { name: 'James Rodriguez', email: 'james@sales.co', initials: 'JR', color: '#1877f2', channel: 'facebook', channelLabel: 'FB', msg: 'Do you offer enterprise plans?', status: 'active', time: '5 min ago', duration: '3:15' },
+        { name: 'Amy Kim', email: 'amy@store.io', initials: 'AK', color: '#10b981', channel: 'email', channelLabel: 'Email', msg: 'Thanks for the quick response!', status: 'resolved', time: '15 min ago', duration: '8:42' },
+        { name: 'Mike Johnson', email: 'mike@corp.net', initials: 'MJ', color: '#f59e0b', channel: 'web', channelLabel: 'Web', msg: 'Can I integrate with Shopify?', status: 'pending', time: '32 min ago', duration: '2:10' },
+        { name: 'Lisa Park', email: 'lisa@design.co', initials: 'LP', color: '#8b5cf6', channel: 'facebook', channelLabel: 'FB', msg: 'What languages do you support?', status: 'resolved', time: '1 hr ago', duration: '4:55' },
+        { name: 'David Chen', email: 'david@tech.io', initials: 'DC', color: '#ef4444', channel: 'email', channelLabel: 'Email', msg: 'Need help with API integration', status: 'active', time: '1 hr ago', duration: '12:30' },
+    ];
+    
+    const table = document.getElementById('conversationsTable');
+    if (!table) return;
+    
+    table.innerHTML = conversations.map(c => {
+        const channelClass = c.channel === 'facebook' ? 'facebook' : c.channel === 'email' ? 'email' : 'web';
+        const channelIcon = c.channel === 'facebook' ? '<i class="fab fa-facebook-f"></i> ' : c.channel === 'email' ? '<i class="fas fa-envelope"></i> ' : '';
+        
+        return `
+        <tr>
+            <td>
+                <div class="user-cell">
+                    <div class="user-cell-avatar" style="background:${c.color}">${c.initials}</div>
+                    <div><strong>${c.name}</strong><small>${c.email}</small></div>
+                </div>
+            </td>
+            <td><span class="channel-badge ${channelClass}">${channelIcon}${c.channelLabel}</span></td>
+            <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.msg}</td>
+            <td><span class="status-badge ${c.status}">${c.status.charAt(0).toUpperCase() + c.status.slice(1)}</span></td>
+            <td>${c.duration}</td>
+            <td><button class="btn-icon"><i class="fas fa-eye"></i></button></td>
+        </tr>`;
+    }).join('');
+}
+
+// ============================================
 // DASHBOARD CHART
 // ============================================
 function generateChart() {
@@ -882,139 +920,3 @@ document.addEventListener('keydown', function (event) {
         closeInviteMemberModal();
     }
 });
-
-// ============================================
-// UNIFIED INBOX LOGIC
-// ============================================
-const inboxMessages = [];
-
-function renderInbox() {
-    const container = document.getElementById('inboxConversations');
-    if (!container) return;
-
-    const filtered = currentInboxChannel === 'all' 
-        ? inboxMessages 
-        : inboxMessages.filter(m => m.channel === currentInboxChannel);
-
-    if (filtered.length === 0) {
-        container.innerHTML = `<div style="padding:40px 20px; text-align:center; color: var(--gray);"><p>No messages in this channel</p></div>`;
-        return;
-    }
-
-    container.innerHTML = filtered.map(msg => `
-        <div class="inbox-msg-item ${msg.unread ? 'unread' : ''} ${currentActiveMsgId === msg.id ? 'active' : ''}" 
-             onclick="openInboxChat(${msg.id})">
-            <div class="inbox-msg-avatar ${msg.avatarClass}">
-                ${msg.initials}
-                <span class="channel-icon-mini ${msg.channelIcon}">
-                    <i class="fab fa-${msg.channelIcon === 'fb' ? 'facebook-messenger' : msg.channelIcon === 'ig' ? 'instagram' : msg.channelIcon === 'wa' ? 'whatsapp' : ''}"></i>
-                    ${msg.channelIcon === 'em' ? '<i class="fas fa-envelope"></i>' : ''}
-                </span>
-            </div>
-            <div class="inbox-msg-content">
-                <div class="inbox-msg-header">
-                    <span class="inbox-msg-name">${msg.name}</span>
-                    <span class="inbox-msg-time">${msg.time}</span>
-                </div>
-                <p class="inbox-msg-preview">${msg.preview}</p>
-                ${msg.badge ? `<span class="inbox-msg-badge">${msg.badge} new</span>` : ''}
-            </div>
-        </div>
-    `).join('');
-}
-
-function switchInboxChannel(el, channel) {
-    document.querySelectorAll('.inbox-tab').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-    currentInboxChannel = channel;
-    currentActiveMsgId = null;
-    document.getElementById('inboxEmpty').style.display = 'flex';
-    document.getElementById('inboxChatView').style.display = 'none';
-    renderInbox();
-}
-
-function filterByStatus(el, status) {
-    document.querySelectorAll('.inbox-filter').forEach(f => f.classList.remove('active'));
-    el.classList.add('active');
-}
-
-function filterInboxMessages() {
-    const query = document.getElementById('inboxSearchInput').value.toLowerCase();
-    document.querySelectorAll('.inbox-msg-item').forEach(item => {
-        item.style.display = item.textContent.toLowerCase().includes(query) ? 'flex' : 'none';
-    });
-}
-
-function openInboxChat(id) {
-    const msg = inboxMessages.find(m => m.id === id);
-    if (!msg) return;
-
-    currentActiveMsgId = id;
-    msg.unread = false;
-    msg.badge = 0;
-    renderInbox();
-
-    document.getElementById('inboxEmpty').style.display = 'none';
-    document.getElementById('inboxChatView').style.display = 'flex';
-
-    document.getElementById('chatAvatar').textContent = msg.initials;
-    document.getElementById('chatAvatar').className = 'chat-avatar ' + msg.avatarClass;
-    document.getElementById('chatUserName').textContent = msg.name;
-    document.getElementById('chatUserChannel').innerHTML = `<i class="fas fa-circle text-success" style="font-size:8px;"></i> ${msg.channelLabel} · Online`;
-
-    const chatBox = document.getElementById('chatMessages');
-    chatBox.innerHTML = sampleChat.map(m => `
-        <div class="chat-msg ${m.from}">
-            ${m.text}
-            <span class="chat-msg-time">${m.time}</span>
-        </div>
-    `).join('');
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
-
-function sendChatMessage() {
-    const input = document.getElementById('chatInputField');
-    const text = input.value.trim();
-    if (!text) return;
-
-    const chatBox = document.getElementById('chatMessages');
-    const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'});
-    
-    chatBox.innerHTML += `<div class="chat-msg sent">${text}<span class="chat-msg-time">${time}</span></div>`;
-    input.value = '';
-    chatBox.scrollTop = chatBox.scrollHeight;
-
-    setTimeout(() => {
-        chatBox.innerHTML += `<div class="chat-msg received">Thanks for your message! Our AI is processing your request. 🤖<span class="chat-msg-time">${time}</span></div>`;
-        chatBox.scrollTop = chatBox.scrollHeight;
-    }, 1500);
-}
-
-function toggleConnectCard() {
-    document.getElementById('connectCardBody').classList.toggle('collapsed');
-    document.getElementById('connectCardArrow').classList.toggle('fa-chevron-up');
-    document.getElementById('connectCardArrow').classList.toggle('fa-chevron-down');
-}
-
-function openMessagingAd() {
-    alert("Messaging Ad Wizard coming soon!");
-}
-
-document.addEventListener('DOMContentLoaded', () => setTimeout(renderInbox, 100));
-
-// ============================================
-// WHATSAPP & INSTAGRAM FUNCTIONS
-// ============================================
-function connectWhatsApp() {
-    showAdminToast('Opening WhatsApp Business authorization...', 'info');
-    setTimeout(() => {
-        showAdminToast('WhatsApp API Integration coming soon!', 'warning');
-    }, 1500);
-}
-
-function connectInstagram() {
-    showAdminToast('Opening Instagram login portal...', 'info');
-    setTimeout(() => {
-        showAdminToast('Instagram API Integration coming soon!', 'warning');
-    }, 1500);
-}
